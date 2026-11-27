@@ -66,7 +66,6 @@
             background: #0f0f1a;
             min-height: 100vh;
             color: #fff;
-            cursor: none;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -128,13 +127,19 @@
             }
         }
 
-        @media (hover: none) and (pointer: coarse) {
-            .cursor {
-                display: none;
-            }
-            body {
-                cursor: auto;
-            }
+        /* Свой курсор виден только при работе мышью, на сенсорных экранах скрыт */
+        .cursor,
+        .cursor-trail {
+            display: none;
+        }
+
+        html.has-mouse .cursor,
+        html.has-mouse .cursor-trail {
+            display: block;
+        }
+
+        html.has-mouse body {
+            cursor: none;
         }
 
         /* Переключатель языков */
@@ -1636,8 +1641,27 @@
         }
         animateCursor();
 
+        // Определяем, чем пользуется посетитель: мышью или пальцем
+        const root = document.documentElement;
+
+        document.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' && !root.classList.contains('has-mouse')) {
+                circleX = e.clientX;
+                circleY = e.clientY;
+                root.classList.add('has-mouse');
+            }
+        });
+
+        document.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'mouse') {
+                root.classList.remove('has-mouse');
+            }
+        });
+
         // След от курсора (с учётом скролла)
         document.addEventListener('mousemove', (e) => {
+            if (!root.classList.contains('has-mouse')) return;
+
             const trail = document.createElement('div');
             trail.className = 'cursor-trail';
             trail.style.left = e.pageX + 'px';

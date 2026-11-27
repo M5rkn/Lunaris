@@ -52,7 +52,6 @@
             min-height: 100vh;
             overflow-x: hidden;
             color: #fff;
-            cursor: none;
             display: block;
         }
 
@@ -185,7 +184,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 8rem;
             position: relative;
             overflow: hidden;
         }
@@ -200,9 +198,11 @@
             background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.15), transparent 60%);
         }
 
-        .avatar-emoji {
-            font-size: 10rem;
-            filter: drop-shadow(0 20px 40px rgba(124, 58, 237, 0.3));
+        .hero-moon {
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: relative;
         }
 
         .floating-badge {
@@ -215,7 +215,7 @@
             align-items: center;
             gap: 12px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            animation: float 4s ease-in-out infinite;
+            animation: badgeFloat 4s ease-in-out infinite;
         }
 
         .floating-badge.badge-1 {
@@ -229,7 +229,7 @@
             animation-delay: -2s;
         }
 
-        @keyframes float {
+        @keyframes badgeFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
         }
@@ -430,13 +430,19 @@
             }
         }
 
-        @media (hover: none) and (pointer: coarse) {
-            .cursor {
-                display: none;
-            }
-            body {
-                cursor: auto;
-            }
+        /* Свой курсор виден только при работе мышью, на сенсорных экранах скрыт */
+        .cursor,
+        .cursor-trail {
+            display: none;
+        }
+
+        html.has-mouse .cursor,
+        html.has-mouse .cursor-trail {
+            display: block;
+        }
+
+        html.has-mouse body {
+            cursor: none;
         }
 
         /* Плавный скролл для всего сайта */
@@ -744,10 +750,6 @@
                 height: 300px;
             }
 
-            .avatar-emoji {
-                font-size: 7rem;
-            }
-
             .floating-badge {
                 padding: 12px 16px;
             }
@@ -786,10 +788,6 @@
             .hero-avatar-wrapper {
                 width: 240px;
                 height: 240px;
-            }
-
-            .avatar-emoji {
-                font-size: 5rem;
             }
 
             .floating-badge {
@@ -896,10 +894,6 @@
                 margin: 0 auto;
             }
 
-            .avatar-emoji {
-                font-size: 4rem;
-            }
-
             .floating-badge {
                 display: none;
             }
@@ -939,15 +933,6 @@
 
             .service-card {
                 padding: 24px 20px;
-            }
-
-            /* Курсор отключаем на мобильных */
-            .cursor {
-                display: none;
-            }
-
-            body {
-                cursor: auto;
             }
         }
 
@@ -1020,34 +1005,6 @@
         .magnetic-btn {
             transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-
-        /* Пасхалка — луна */
-        .moon-click-effect {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            animation: moonClick 1s ease-out forwards;
-        }
-
-        @keyframes moonClick {
-            0% {
-                transform: translate(-50%, -50%) scale(0.5);
-                opacity: 1;
-            }
-            100% {
-                transform: translate(-50%, -50%) scale(2);
-                opacity: 0;
-            }
-        }
-
-        .moon-party {
-            animation: moonParty 0.5s ease-in-out infinite;
-        }
-
-        @keyframes moonParty {
-            0%, 100% { transform: rotate(-10deg) scale(1); }
-            50% { transform: rotate(10deg) scale(1.1); }
-        }
     </style>
 </head>
 <body>
@@ -1104,8 +1061,61 @@
         </div>
         <div class="hero-visual">
             <div class="hero-avatar-wrapper">
-                <div class="hero-avatar moon-click-target" style="cursor: pointer;">
-                    <span class="avatar-emoji">🌙</span>
+                <div class="hero-avatar">
+                    <svg class="hero-moon" viewBox="0 0 400 400" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="moonHalo">
+                                <stop offset="0.45" stop-color="#7c3aed" stop-opacity="0.28"/>
+                                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="moonShadow" cx="0.65" cy="0.5" r="0.7">
+                                <stop offset="0" stop-color="#211d3a"/>
+                                <stop offset="1" stop-color="#100f1d"/>
+                            </radialGradient>
+                            <linearGradient id="moonLight" gradientUnits="userSpaceOnUse" x1="296" y1="200" x2="236" y2="200">
+                                <stop offset="0" stop-color="#ffffff"/>
+                                <stop offset="0.45" stop-color="#ddd6fe"/>
+                                <stop offset="1" stop-color="#8b6fe0"/>
+                            </linearGradient>
+                            <linearGradient id="moonOrbit" gradientUnits="userSpaceOnUse" x1="48" y1="200" x2="352" y2="200">
+                                <stop offset="0" stop-color="#a78bfa" stop-opacity="0.05"/>
+                                <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.35"/>
+                                <stop offset="1" stop-color="#a78bfa" stop-opacity="0.6"/>
+                            </linearGradient>
+                            <clipPath id="moonDisc">
+                                <circle cx="200" cy="200" r="96"/>
+                            </clipPath>
+                            <filter id="moonSoft" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="2.5"/>
+                            </filter>
+                            <filter id="moonGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="5" seed="8"/>
+                                <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0 0.2  2.2 0 0 0 -0.9"/>
+                            </filter>
+                        </defs>
+
+                        <circle cx="200" cy="200" r="180" fill="url(#moonHalo)"/>
+
+                        <!-- Орбита: дальняя половина -->
+                        <path d="M 48 200 A 152 46 0 0 1 352 200" transform="rotate(-20 200 200)" fill="none" stroke="url(#moonOrbit)" stroke-width="1" opacity="0.5"/>
+
+                        <!-- Теневая сторона и освещённый серп -->
+                        <circle cx="200" cy="200" r="96" fill="url(#moonShadow)"/>
+                        <g clip-path="url(#moonDisc)">
+                            <g transform="rotate(25 200 200)">
+                                <path d="M 200 104 A 96 96 0 0 1 200 296 A 54 96 0 0 0 200 104 Z" fill="url(#moonLight)" filter="url(#moonSoft)"/>
+                            </g>
+                            <rect x="104" y="104" width="192" height="192" filter="url(#moonGrain)" opacity="0.5"/>
+                        </g>
+                        <circle cx="200" cy="200" r="95.5" fill="none" stroke="#a78bfa" stroke-opacity="0.18"/>
+
+                        <!-- Орбита: ближняя половина и спутник -->
+                        <g transform="rotate(-20 200 200)">
+                            <path d="M 352 200 A 152 46 0 0 1 48 200" fill="none" stroke="url(#moonOrbit)" stroke-width="1"/>
+                            <circle cx="307.5" cy="232.5" r="9" fill="#a78bfa" opacity="0.18"/>
+                            <circle cx="307.5" cy="232.5" r="3.5" fill="#ede9fe"/>
+                        </g>
+                    </svg>
                 </div>
                 <div class="floating-badge badge-1">
                     <div class="badge-icon">
@@ -1299,8 +1309,27 @@
         }
         animateCursor();
 
+        // Определяем, чем пользуется посетитель: мышью или пальцем
+        const root = document.documentElement;
+
+        document.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' && !root.classList.contains('has-mouse')) {
+                circleX = e.clientX;
+                circleY = e.clientY;
+                root.classList.add('has-mouse');
+            }
+        });
+
+        document.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'mouse') {
+                root.classList.remove('has-mouse');
+            }
+        });
+
         // След от курсора (с учётом скролла)
         document.addEventListener('mousemove', (e) => {
+            if (!root.classList.contains('has-mouse')) return;
+
             const trail = document.createElement('div');
             trail.className = 'cursor-trail';
             trail.style.left = e.pageX + 'px';
@@ -1526,54 +1555,6 @@
         const typewriterText = document.querySelector('.typewriter-text');
         if (typewriterText && window.innerWidth > 768) {
             typewriterText.classList.add('typewriter');
-        }
-
-        // === Пасхалка — клик по луне ===
-        const moonTarget = document.querySelector('.moon-click-target');
-        let clickCount = 0;
-
-        if (moonTarget) {
-            moonTarget.addEventListener('click', (e) => {
-                clickCount++;
-                
-                // Создаём эффект клика
-                const clickEffect = document.createElement('div');
-                clickEffect.className = 'moon-click-effect';
-                clickEffect.innerHTML = '🌙';
-                clickEffect.style.left = e.clientX + 'px';
-                clickEffect.style.top = e.clientY + 'px';
-                clickEffect.style.fontSize = '40px';
-                document.body.appendChild(clickEffect);
-
-                setTimeout(() => clickEffect.remove(), 1000);
-
-                // После 5 кликов — вечеринка!
-                if (clickCount === 5) {
-                    moonTarget.classList.add('moon-party');
-                    
-                    // Салют из эмодзи
-                    for (let i = 0; i < 20; i++) {
-                        setTimeout(() => {
-                            const emoji = document.createElement('div');
-                            emoji.className = 'moon-click-effect';
-                            emoji.innerHTML = ['🌙', '⭐', '✨', '🎉'][Math.floor(Math.random() * 4)];
-                            emoji.style.left = (Math.random() * window.innerWidth) + 'px';
-                            emoji.style.top = (Math.random() * window.innerHeight) + 'px';
-                            emoji.style.fontSize = (Math.random() * 30 + 20) + 'px';
-                            document.body.appendChild(emoji);
-                            setTimeout(() => emoji.remove(), 1000);
-                        }, i * 100);
-                    }
-
-                    setTimeout(() => {
-                        moonTarget.classList.remove('moon-party');
-                    }, 3000);
-                }
-
-                if (clickCount > 5) {
-                    clickCount = 0;
-                }
-            });
         }
     </script>
 </body>
