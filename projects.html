@@ -218,32 +218,49 @@
         .steps-section {
             position: relative;
             z-index: 10;
-            min-height: 100vh;
+            padding: 40px 0 120px;
         }
 
         .steps-wrapper {
             width: 100%;
-            height: auto;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow-x: hidden;
-            overflow-y: visible;
         }
 
+        /* Native horizontal scroll with snap: swipe on touch, drag with mouse */
         .steps-inner {
             display: flex;
             width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            overscroll-behavior-x: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            cursor: grab;
+            touch-action: pan-x pan-y;
+        }
+
+        .steps-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .steps-inner.is-dragging {
+            cursor: grabbing;
+            scroll-snap-type: none;
+            scroll-behavior: auto;
+            user-select: none;
         }
 
         .step-item {
-            flex: 0 0 100vw;
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 60px;
             padding: 60px 10vw;
-            min-height: 100vh;
+            min-height: 70vh;
         }
 
         .step-item-icon {
@@ -292,28 +309,42 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 16px;
+            align-items: center;
+            gap: 10px;
         }
 
         .steps-dot {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .steps-dot::before {
+            content: '';
             width: 12px;
             height: 12px;
             border-radius: 50%;
             background: rgba(var(--text-rgb), 0.2);
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             border: 2px solid transparent;
+            box-sizing: border-box;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
-        .steps-dot.active {
+        .steps-dot:hover::before {
+            background: rgba(var(--text-rgb), 0.4);
+        }
+
+        .steps-dot.active::before {
             background: transparent;
             border-color: var(--accent);
             transform: scale(1.3);
             box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5);
-        }
-
-        .steps-dot:hover {
-            background: rgba(var(--accent-rgb), 0.4);
         }
 
         /* Футер */
@@ -440,6 +471,16 @@
                 flex-direction: column;
                 text-align: center;
                 gap: 30px;
+                min-height: 0;
+                padding: 80px 8vw 100px;
+            }
+
+            .steps-section {
+                padding: 0 0 40px;
+            }
+
+            .steps-nav {
+                bottom: 50px;
             }
 
             .step-item-content h3 {
@@ -1108,7 +1149,7 @@
         </svg>
 
         <div class="steps-wrapper">
-            <div class="steps-inner" id="stepsInner">
+            <div class="steps-inner" id="stepsInner" data-lenis-prevent-touch aria-roledescription="carousel" aria-label="Этапы работы">
                 <div class="step-item">
                     <div class="step-item-icon">
                         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -1161,10 +1202,10 @@
             </div>
         </div>
         <div class="steps-nav">
-            <div class="steps-dot active" data-index="0"></div>
-            <div class="steps-dot" data-index="1"></div>
-            <div class="steps-dot" data-index="2"></div>
-            <div class="steps-dot" data-index="3"></div>
+            <button type="button" class="steps-dot active" data-index="0" aria-label="Этап 1"></button>
+            <button type="button" class="steps-dot" data-index="1" aria-label="Этап 2"></button>
+            <button type="button" class="steps-dot" data-index="2" aria-label="Этап 3"></button>
+            <button type="button" class="steps-dot" data-index="3" aria-label="Этап 4"></button>
         </div>
     </section>
 
@@ -1190,102 +1231,140 @@
     </footer>
 
     <script>
-        // Горизонтальная секция - автоматическая плавная прокрутка слайдов
-        const stepsInner = document.getElementById('stepsInner');
-        const stepsDots = document.querySelectorAll('.steps-dot');
-        const stepsSection = document.querySelector('.steps-section');
+        // Слайдер этапов: свайп / перетаскивание мышью + автопрокрутка с паузой при взаимодействии
+        (function () {
+            const track = document.getElementById('stepsInner');
+            const dots = document.querySelectorAll('.steps-dot');
+            const section = document.querySelector('.steps-section');
+            if (!track || !dots.length) return;
 
-        const totalSlides = 4;
-        let currentSlide = 0;
-        let autoScrollTimeout;
-        let isTransitioning = false;
+            const total = dots.length;
+            const AUTO_DELAY = 3200;     // пауза между слайдами
+            const RESUME_DELAY = 7000;   // через сколько продолжить после ручного листания
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let current = 0;
+            let timer = null;
+            let visible = false;
 
-        // Плавная прокрутка к слайду
-        function smoothScrollToSlide(targetSlide) {
-            if (isTransitioning) return;
-            isTransitioning = true;
+            const slideWidth = () => track.clientWidth;
 
-            const startPosition = currentSlide * window.innerWidth;
-            const endPosition = targetSlide * window.innerWidth;
-            const distance = endPosition - startPosition;
-            const duration = 800;
-            let startTime = null;
-
-            function animate(currentTime) {
-                if (startTime === null) startTime = currentTime;
-                const timeElapsed = currentTime - startTime;
-                const progress = Math.min(timeElapsed / duration, 1);
-                
-                // Easing function (easeInOutCubic)
-                const ease = progress < 0.5
-                    ? 4 * progress * progress * progress
-                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-                stepsInner.style.transform = `translateX(${-startPosition - distance * ease}px)`;
-
-                if (timeElapsed < duration) {
-                    requestAnimationFrame(animate);
-                } else {
-                    currentSlide = targetSlide;
-                    isTransitioning = false;
-                    stepsDots.forEach((dot, index) => {
-                        dot.classList.toggle('active', index === currentSlide);
-                    });
-                }
+            function setActive(index) {
+                current = index;
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === index);
+                    d.setAttribute('aria-current', i === index ? 'true' : 'false');
+                });
             }
-            requestAnimationFrame(animate);
-        }
 
-        // Автоматическая прокрутка слайдов
-        function autoScroll() {
-            if (isTransitioning) {
-                autoScrollTimeout = setTimeout(autoScroll, 100);
-                return;
+            function goTo(index) {
+                const target = (index + total) % total;
+                track.scrollTo({ left: target * slideWidth(), behavior: reduceMotion ? 'auto' : 'smooth' });
+                setActive(target);
             }
-            
-            if (currentSlide < totalSlides - 1) {
-                smoothScrollToSlide(currentSlide + 1);
-                autoScrollTimeout = setTimeout(autoScroll, 4000);
-            } else {
-                // Возврат к первому слайду
-                setTimeout(() => {
-                    currentSlide = -1;
-                    smoothScrollToSlide(0);
-                    autoScrollTimeout = setTimeout(autoScroll, 4000);
-                }, 2000);
-            }
-        }
 
-        // Запуск автоматической прокрутки когда секция видна
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    currentSlide = 0;
-                    clearTimeout(autoScrollTimeout);
-                    stepsInner.style.transform = `translateX(0px)`;
-                    stepsDots.forEach((dot, index) => {
-                        dot.classList.toggle('active', index === currentSlide);
-                    });
-                    setTimeout(autoScroll, 3000);
-                } else {
-                    clearTimeout(autoScrollTimeout);
-                }
+            function stop() {
+                clearTimeout(timer);
+                timer = null;
+            }
+
+            function schedule(delay = AUTO_DELAY) {
+                stop();
+                if (!visible || reduceMotion) return;
+                timer = setTimeout(() => {
+                    goTo(current + 1);
+                    schedule();
+                }, delay);
+            }
+
+            // Пользователь листает сам — ставим автопрокрутку на паузу
+            function userInteracted() {
+                schedule(RESUME_DELAY);
+            }
+
+            // Синхронизация точек с положением прокрутки (свайп, трекпад)
+            let scrollFrame = null;
+            track.addEventListener('scroll', () => {
+                if (scrollFrame) return;
+                scrollFrame = requestAnimationFrame(() => {
+                    scrollFrame = null;
+                    const index = Math.round(track.scrollLeft / slideWidth());
+                    if (index !== current && index >= 0 && index < total) setActive(index);
+                });
+            }, { passive: true });
+
+            track.addEventListener('touchstart', userInteracted, { passive: true });
+            track.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) userInteracted();
+            }, { passive: true });
+
+            // Перетаскивание мышью на десктопе
+            let dragStartX = 0;
+            let dragStartScroll = 0;
+            let dragging = false;
+            let moved = false;
+
+            track.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse' || e.button !== 0) return;
+                dragging = true;
+                moved = false;
+                dragStartX = e.clientX;
+                dragStartScroll = track.scrollLeft;
+                track.classList.add('is-dragging');
+                track.setPointerCapture(e.pointerId);
+                stop();
             });
-        }, { threshold: 0.5 });
 
-        observer.observe(stepsSection);
-
-        // Клик по точкам
-        stepsDots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                if (isTransitioning) return;
-                clearTimeout(autoScrollTimeout);
-                smoothScrollToSlide(index);
-                if (index < totalSlides - 1) {
-                    setTimeout(autoScroll, 4000);
-                }
+            track.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - dragStartX;
+                if (Math.abs(dx) > 4) moved = true;
+                track.scrollLeft = dragStartScroll - dx;
             });
-        });
+
+            function endDrag(e) {
+                if (!dragging) return;
+                dragging = false;
+                track.classList.remove('is-dragging');
+                const dx = e.clientX - dragStartX;
+                let target = current;
+                // Короткого рывка достаточно, чтобы перелистнуть
+                if (dx < -50) target = Math.min(current + 1, total - 1);
+                else if (dx > 50) target = Math.max(current - 1, 0);
+                goTo(target);
+                userInteracted();
+            }
+            track.addEventListener('pointerup', endDrag);
+            track.addEventListener('pointercancel', endDrag);
+            track.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+
+            // Точки
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    goTo(index);
+                    userInteracted();
+                });
+            });
+
+            // Стрелки клавиатуры, когда фокус внутри слайдера
+            section.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') { goTo(current + 1); userInteracted(); }
+                if (e.key === 'ArrowLeft') { goTo(current - 1); userInteracted(); }
+            });
+
+            // Автопрокрутка только пока секция на экране
+            new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    visible = entry.isIntersecting;
+                    if (visible) schedule(1500);
+                    else stop();
+                });
+            }, { threshold: 0.5 }).observe(section);
+
+            // При изменении ширины окна держим текущий слайд на месте
+            window.addEventListener('resize', () => {
+                track.scrollTo({ left: current * slideWidth(), behavior: 'auto' });
+            });
+        })();
 
         const starsContainer = document.getElementById('stars');
         const starCount = 150;
