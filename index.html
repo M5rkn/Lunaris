@@ -1577,5 +1577,13 @@
             typewriterText.classList.add('typewriter');
         }
     </script>
+    <script>
+        // Удаляем старые service worker'ы, если они остались от прошлых версий сайта
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+                regs.forEach(function (r) { r.unregister(); });
+            });
+        }
+    </script>
 </body>
 </html>
