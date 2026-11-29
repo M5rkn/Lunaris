@@ -748,11 +748,19 @@
             position: relative;
             z-index: 10;
             margin: 0 auto;
-            max-width: 1200px;
+            max-width: 1440px;
             padding: 40px 2vw 80px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px 48px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px 32px;
+        }
+
+        @media (max-width: 1200px) {
+            .projects { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .projects { grid-template-columns: 1fr; }
         }
 
         .project-card {
@@ -1030,6 +1038,38 @@
 
     <!-- Проекты -->
     <main class="projects">
+        <!-- Проект 17 - Landing (Fitness Club) -->
+        <div class="project-card" data-category="landing">
+            <div class="project-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6.5 6.5v11"/>
+                    <path d="M17.5 6.5v11"/>
+                    <path d="M3.5 9v6"/>
+                    <path d="M20.5 9v6"/>
+                    <path d="M6.5 12h11"/>
+                </svg>
+            </div>
+            <h3 data-ru="VANTA Fitness Club" data-en="VANTA Fitness Club" data-de="VANTA Fitness Club" data-uk="VANTA Fitness Club">VANTA Fitness Club</h3>
+            <p data-ru="Сайт бутик-фитнес-клуба в Берлине: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами по дням и направлениям, запись на пробную тренировку." data-en="Boutique fitness club website in Berlin: programs, coaches, memberships with a monthly/annual toggle, schedule filtered by day and class type, free trial booking." data-de="Website für einen Boutique-Fitnessclub in Berlin: Programme, Coaches, Mitgliedschaften mit Monats-/Jahres-Umschalter, Kursplan mit Tages- und Kategoriefiltern, Probetraining-Buchung." data-uk="Сайт бутік-фітнес-клубу в Берліні: програми, тренери, абонементи з перемиканням місяць/рік, розклад із фільтрами за днями та напрямами, запис на пробне тренування.">Сайт бутик-фитнес-клуба в Берлине: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами по дням и направлениям, запись на пробную тренировку.</p>
+            <div class="project-section">
+                <div class="project-section-title" data-ru="Tech Stack" data-en="Tech Stack" data-de="Tech Stack" data-uk="Tech Stack">Tech Stack</div>
+                <div class="project-section-text" data-ru="Next.js, React, TypeScript, Tailwind CSS, Vercel" data-en="Next.js, React, TypeScript, Tailwind CSS, Vercel" data-de="Next.js, React, TypeScript, Tailwind CSS, Vercel" data-uk="Next.js, React, TypeScript, Tailwind CSS, Vercel">Next.js, React, TypeScript, Tailwind CSS, Vercel</div>
+            </div>
+            <div class="project-tags">
+                <span class="tag" data-ru="Next.js" data-en="Next.js" data-de="Next.js" data-uk="Next.js">Next.js</span>
+                <span class="tag" data-ru="React" data-en="React" data-de="React" data-uk="React">React</span>
+                <span class="tag" data-ru="Tailwind CSS" data-en="Tailwind CSS" data-de="Tailwind CSS" data-uk="Tailwind CSS">Tailwind CSS</span>
+                <span class="tag" data-ru="Vercel" data-en="Vercel" data-de="Vercel" data-uk="Vercel">Vercel</span>
+            </div>
+            <div class="project-links">
+                <a href="https://vanta-fitness-club.vercel.app/" target="_blank" rel="noopener" class="project-link primary" data-ru="Сайт" data-en="Website" data-de="Website" data-uk="Сайт">Сайт</a>
+                <a href="https://github.com/M5rkn" target="_blank" rel="noopener" class="project-link secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+
         <!-- Проект 16 - Landing (Beauty Studio) -->
         <div class="project-card" data-category="landing">
             <div class="project-icon">
