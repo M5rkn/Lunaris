@@ -4,17 +4,35 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// На хостинге (Vercel) у всех файлов одинаковая дата изменения, поэтому
+// стандартный ETag (размер + дата) не меняется, если новый файл того же размера,
+// и браузер продолжает показывать старую версию. Отключаем ETag и Last-Modified
+// и просим браузер всегда загружать файлы заново.
+app.set('etag', false);
+
+const noCache = (res) => {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+};
+
+const fileOptions = {
+    etag: false,
+    lastModified: false,
+    setHeaders: noCache,
+};
+
 // Раздаём статические файлы из текущей директории
-app.use(express.static(__dirname));
+app.use(express.static(__dirname, fileOptions));
 
 // Главный маршрут - index.html
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    noCache(res);
+    res.sendFile(path.join(__dirname, 'index.html'), { lastModified: false });
 });
 
 // Маршрут для projects.html
 app.get('/projects.html', (req, res) => {
-    res.sendFile(path.join(__dirname, 'projects.html'));
+    noCache(res);
+    res.sendFile(path.join(__dirname, 'projects.html'), { lastModified: false });
 });
 
 // Запуск сервера
