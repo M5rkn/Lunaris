@@ -10,7 +10,7 @@
     <meta name="keywords" content="веб-разработчик, frontend, backend, Telegram боты, JavaScript, React, Node.js">
     <meta name="author" content="Lunaris">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0d0d1a">
+    <meta name="theme-color" content="#0c0b0a">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -40,6 +40,22 @@
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
     <style>
+        :root {
+            /* Lunaris — warm moon palette */
+            --bg: #0c0b0a;
+            --surface: #151311;
+            --surface-2: #1b1815;
+            --surface-3: #221e1a;
+            --line: #2a2520;
+            --line-strong: #3a332b;
+            --text: #f1ebe0;
+            --text-rgb: 241, 235, 224;
+            --accent: #e2c48a;
+            --accent-soft: #eed9ae;
+            --accent-deep: #b8955a;
+            --accent-rgb: 226, 196, 138;
+            --on-accent: #1a140a;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -48,10 +64,10 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #0a0a12;
+            background: var(--bg);
             min-height: 100vh;
             overflow-x: hidden;
-            color: #fff;
+            color: var(--text);
             display: block;
         }
 
@@ -79,11 +95,11 @@
             align-items: center;
             gap: 8px;
             padding: 8px 16px;
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 100px;
             font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--text-rgb), 0.6);
             margin-bottom: 24px;
         }
 
@@ -91,7 +107,7 @@
             content: '';
             width: 8px;
             height: 8px;
-            background: #7c3aed;
+            background: var(--accent);
             border-radius: 50%;
             animation: blink 2s ease-in-out infinite;
         }
@@ -110,12 +126,12 @@
         }
 
         .hero-title span {
-            color: #7c3aed;
+            color: var(--accent);
         }
 
         .hero-description {
             font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--text-rgb), 0.5);
             line-height: 1.8;
             margin-bottom: 40px;
         }
@@ -141,25 +157,25 @@
         }
 
         .btn-primary {
-            background: #7c3aed;
-            color: #fff;
+            background: var(--accent);
+            color: var(--on-accent);
             border: none;
         }
 
         .btn-primary:hover {
-            background: #6d28d9;
+            background: var(--accent-deep);
             transform: translateY(-2px);
         }
 
         .btn-secondary {
             background: transparent;
-            color: #fff;
-            border: 1px solid #2a2a3f;
+            color: var(--text);
+            border: 1px solid var(--line-strong);
         }
 
         .btn-secondary:hover {
-            background: #131320;
-            border-color: #3a3a4f;
+            background: var(--surface);
+            border-color: var(--line-strong);
         }
 
         .hero-visual {
@@ -179,8 +195,8 @@
             width: 100%;
             height: 100%;
             border-radius: 32px;
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -195,7 +211,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.15), transparent 60%);
+            background: radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.15), transparent 60%);
         }
 
         .hero-moon {
@@ -207,8 +223,8 @@
 
         .floating-badge {
             position: absolute;
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 16px;
             padding: 16px 20px;
             display: flex;
@@ -237,7 +253,7 @@
         .badge-icon {
             width: 40px;
             height: 40px;
-            background: #1a1a2e;
+            background: var(--surface-2);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -247,7 +263,7 @@
         .badge-icon svg {
             width: 20px;
             height: 20px;
-            stroke: #a78bfa;
+            stroke: var(--accent-soft);
             fill: none;
             stroke-width: 2;
         }
@@ -259,13 +275,13 @@
 
         .badge-text span:first-child {
             font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--text-rgb), 0.5);
         }
 
         .badge-text span:last-child {
             font-size: 0.95rem;
             font-weight: 600;
-            color: #fff;
+            color: var(--text);
         }
 
         .hero-social {
@@ -277,21 +293,21 @@
         .social-link {
             width: 48px;
             height: 48px;
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--text-rgb), 0.6);
             text-decoration: none;
             transition: all 0.3s ease;
         }
 
         .social-link:hover {
-            background: #1a1a2e;
-            border-color: #7c3aed;
-            color: #fff;
+            background: var(--surface-2);
+            border-color: var(--accent);
+            color: var(--text);
             transform: translateY(-3px);
         }
 
@@ -303,8 +319,8 @@
             width: 100%;
             height: 100%;
             background-image: 
-                linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+                linear-gradient(rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px);
             background-size: 80px 80px;
             pointer-events: none;
             z-index: 0;
@@ -323,10 +339,10 @@
 
         .nav-link {
             padding: 10px 18px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(var(--text-rgb), 0.05);
+            border: 1px solid rgba(var(--text-rgb), 0.1);
             border-radius: 10px;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(var(--text-rgb), 0.7);
             font-family: 'Inter', sans-serif;
             font-size: 0.85rem;
             font-weight: 500;
@@ -336,9 +352,9 @@
         }
 
         .nav-link:hover, .nav-link.active {
-            background: rgba(168, 85, 247, 0.2);
-            border-color: rgba(168, 85, 247, 0.5);
-            color: #fff;
+            background: rgba(var(--accent-rgb), 0.2);
+            border-color: rgba(var(--accent-rgb), 0.5);
+            color: var(--text);
         }
 
         /* Переключатель языков */
@@ -353,10 +369,10 @@
 
         .lang-btn {
             padding: 8px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(var(--text-rgb), 0.05);
+            border: 1px solid rgba(var(--text-rgb), 0.1);
             border-radius: 8px;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--text-rgb), 0.5);
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
@@ -365,14 +381,14 @@
         }
 
         .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.8);
+            background: rgba(var(--text-rgb), 0.1);
+            color: rgba(var(--text-rgb), 0.8);
         }
 
         .lang-btn.active {
-            background: #7c3aed;
+            background: var(--accent);
             border-color: transparent;
-            color: #fff;
+            color: var(--on-accent);
         }
 
         /* Кастомный курсор */
@@ -387,35 +403,35 @@
         .cursor-dot {
             width: 8px;
             height: 8px;
-            background: #a855f7;
+            background: var(--accent);
             border-radius: 50%;
             position: absolute;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7;
+            box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
         }
 
         .cursor-circle {
             width: 40px;
             height: 40px;
-            border: 2px solid rgba(168, 85, 247, 0.5);
+            border: 2px solid rgba(var(--accent-rgb), 0.5);
             border-radius: 50%;
             position: absolute;
             transform: translate(-50%, -50%);
             transition: width 0.2s, height 0.2s, border-color 0.2s;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.3);
         }
 
         .cursor-circle.hover {
             width: 60px;
             height: 60px;
-            border-color: #ec4899;
-            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+            border-color: var(--accent-deep);
+            box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.5);
         }
 
         .cursor-trail {
             width: 6px;
             height: 6px;
-            background: rgba(168, 85, 247, 0.6);
+            background: rgba(var(--accent-rgb), 0.6);
             border-radius: 50%;
             position: absolute;
             transform: translate(-50%, -50%);
@@ -464,7 +480,7 @@
 
         .star {
             position: absolute;
-            background: #fff;
+            background: #f6e7c8;
             border-radius: 50%;
             animation: twinkle var(--duration) ease-in-out infinite;
             opacity: var(--opacity);
@@ -491,7 +507,7 @@
             position: absolute;
             width: 4px;
             height: 4px;
-            background: #7c3aed;
+            background: var(--accent);
             border-radius: 50%;
             animation: float var(--float-duration) ease-in-out infinite;
             opacity: 0.6;
@@ -526,7 +542,7 @@
         .section-title {
             font-size: 2.5rem;
             font-weight: 700;
-            color: #a78bfa;
+            color: var(--accent-soft);
             margin-bottom: 48px;
             letter-spacing: 2px;
             text-align: center;
@@ -542,7 +558,7 @@
         }
 
         .about-text p {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(var(--text-rgb), 0.6);
             font-size: 1.1rem;
             line-height: 1.9;
             margin-bottom: 24px;
@@ -551,14 +567,14 @@
         .about-highlight {
             position: relative;
             padding: 32px;
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(147, 51, 234, 0.05));
-            border: 1px solid rgba(124, 58, 237, 0.15);
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.05));
+            border: 1px solid rgba(var(--accent-rgb), 0.15);
             border-radius: 20px;
             margin-bottom: 32px;
         }
 
         .about-highlight p {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(var(--text-rgb), 0.8);
             font-size: 1.15rem;
             line-height: 1.8;
             margin: 0;
@@ -574,28 +590,28 @@
         .stat-item {
             text-align: center;
             padding: 24px 20px;
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 16px;
             transition: all 0.3s ease;
         }
 
         .stat-item:hover {
-            border-color: rgba(124, 58, 237, 0.4);
-            background: #161625;
+            border-color: rgba(var(--accent-rgb), 0.4);
+            background: var(--surface-2);
         }
 
         .stat-number {
             font-size: 2.5rem;
             font-weight: 800;
-            color: #a78bfa;
+            color: var(--accent-soft);
             display: block;
             margin-bottom: 4px;
         }
 
         .stat-label {
             font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--text-rgb), 0.5);
             text-transform: uppercase;
             letter-spacing: 0.1em;
         }
@@ -607,23 +623,23 @@
         }
 
         .skill-category {
-            background: #131320;
-            border: 1px solid #1f1f2e;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 12px;
             padding: 20px;
             transition: all 0.3s ease;
         }
 
         .skill-category:hover {
-            border-color: rgba(124, 58, 237, 0.4);
-            background: #161625;
+            border-color: rgba(var(--accent-rgb), 0.4);
+            background: var(--surface-2);
             transform: translateY(-2px);
         }
 
         .skill-category h4 {
             font-size: 0.8rem;
             font-weight: 600;
-            color: #a78bfa;
+            color: var(--accent-soft);
             margin-bottom: 14px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
@@ -637,19 +653,19 @@
 
         .skill-tag {
             padding: 5px 10px;
-            background: #1f1f2e;
-            border: 1px solid #2a2a3f;
+            background: var(--line);
+            border: 1px solid var(--line-strong);
             border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(var(--text-rgb), 0.7);
             transition: all 0.2s ease;
         }
 
         .skill-tag:hover {
-            background: #252538;
-            border-color: rgba(124, 58, 237, 0.5);
-            color: #fff;
+            background: var(--surface-3);
+            border-color: rgba(var(--accent-rgb), 0.5);
+            color: var(--text);
         }
 
         /* Услуги */
@@ -659,14 +675,14 @@
             gap: 1px;
             max-width: 1100px;
             width: 100%;
-            background: rgba(124, 58, 237, 0.1);
-            border: 1px solid rgba(124, 58, 237, 0.1);
+            background: rgba(var(--accent-rgb), 0.1);
+            border: 1px solid rgba(var(--accent-rgb), 0.1);
             border-radius: 16px;
             overflow: hidden;
         }
 
         .service-card {
-            background: #0f0f1a;
+            background: #100e0c;
             padding: 40px 32px;
             position: relative;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -679,7 +695,7 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
             transform: scaleX(0);
             transition: transform 0.4s ease;
         }
@@ -689,7 +705,7 @@
         }
 
         .service-card:hover {
-            background: #131320;
+            background: var(--surface);
         }
 
         .service-icon {
@@ -699,14 +715,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(124, 58, 237, 0.08);
+            background: rgba(var(--accent-rgb), 0.08);
             border-radius: 14px;
         }
 
         .service-icon svg {
             width: 28px;
             height: 28px;
-            stroke: #a78bfa;
+            stroke: var(--accent-soft);
             fill: none;
             stroke-width: 1.5;
         }
@@ -714,13 +730,13 @@
         .service-card h3 {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #fff;
+            color: var(--text);
             margin-bottom: 12px;
             letter-spacing: -0.02em;
         }
 
         .service-card p {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(var(--text-rgb), 0.5);
             font-size: 0.925rem;
             line-height: 1.7;
         }
@@ -844,7 +860,7 @@
                 backdrop-filter: blur(10px);
                 padding: 8px 12px;
                 border-radius: 20px;
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(var(--text-rgb), 0.1);
             }
         }
 
@@ -987,7 +1003,7 @@
 
         .typewriter {
             overflow: hidden;
-            border-right: 3px solid #7c3aed;
+            border-right: 3px solid var(--accent);
             white-space: nowrap;
             animation: typing 3.5s steps(30) forwards, blink 0.75s step-end infinite;
         }
@@ -1005,6 +1021,10 @@
         .magnetic-btn {
             transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
+
+        /* Dark ink on gold surfaces */
+        .project-card:hover .project-icon svg,
+        .scroll-to-top svg { stroke: var(--on-accent); }
     </style>
 </head>
 <body>
@@ -1065,22 +1085,22 @@
                     <svg class="hero-moon" viewBox="0 0 400 400" aria-hidden="true">
                         <defs>
                             <radialGradient id="moonHalo">
-                                <stop offset="0.45" stop-color="#7c3aed" stop-opacity="0.28"/>
-                                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+                                <stop offset="0.45" stop-color="#e2c48a" stop-opacity="0.28"/>
+                                <stop offset="1" stop-color="#e2c48a" stop-opacity="0"/>
                             </radialGradient>
                             <radialGradient id="moonShadow" cx="0.65" cy="0.5" r="0.7">
-                                <stop offset="0" stop-color="#211d3a"/>
-                                <stop offset="1" stop-color="#100f1d"/>
+                                <stop offset="0" stop-color="#231e17"/>
+                                <stop offset="1" stop-color="#110f0c"/>
                             </radialGradient>
                             <linearGradient id="moonLight" gradientUnits="userSpaceOnUse" x1="296" y1="200" x2="236" y2="200">
-                                <stop offset="0" stop-color="#ffffff"/>
-                                <stop offset="0.45" stop-color="#ddd6fe"/>
-                                <stop offset="1" stop-color="#8b6fe0"/>
+                                <stop offset="0" stop-color="#fff8ea"/>
+                                <stop offset="0.45" stop-color="#f0dcb2"/>
+                                <stop offset="1" stop-color="#b58a4c"/>
                             </linearGradient>
                             <linearGradient id="moonOrbit" gradientUnits="userSpaceOnUse" x1="48" y1="200" x2="352" y2="200">
-                                <stop offset="0" stop-color="#a78bfa" stop-opacity="0.05"/>
-                                <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.35"/>
-                                <stop offset="1" stop-color="#a78bfa" stop-opacity="0.6"/>
+                                <stop offset="0" stop-color="#e2c48a" stop-opacity="0.05"/>
+                                <stop offset="0.5" stop-color="#e2c48a" stop-opacity="0.35"/>
+                                <stop offset="1" stop-color="#e2c48a" stop-opacity="0.6"/>
                             </linearGradient>
                             <clipPath id="moonDisc">
                                 <circle cx="200" cy="200" r="96"/>
@@ -1090,7 +1110,7 @@
                             </filter>
                             <filter id="moonGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
                                 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="5" seed="8"/>
-                                <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0 0.2  2.2 0 0 0 -0.9"/>
+                                <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0 0.05  2.2 0 0 0 -0.9"/>
                             </filter>
                         </defs>
 
@@ -1107,13 +1127,13 @@
                             </g>
                             <rect x="104" y="104" width="192" height="192" filter="url(#moonGrain)" opacity="0.5"/>
                         </g>
-                        <circle cx="200" cy="200" r="95.5" fill="none" stroke="#a78bfa" stroke-opacity="0.18"/>
+                        <circle cx="200" cy="200" r="95.5" fill="none" stroke="#e2c48a" stroke-opacity="0.18"/>
 
                         <!-- Орбита: ближняя половина и спутник -->
                         <g transform="rotate(-20 200 200)">
                             <path d="M 352 200 A 152 46 0 0 1 48 200" fill="none" stroke="url(#moonOrbit)" stroke-width="1"/>
-                            <circle cx="307.5" cy="232.5" r="9" fill="#a78bfa" opacity="0.18"/>
-                            <circle cx="307.5" cy="232.5" r="3.5" fill="#ede9fe"/>
+                            <circle cx="307.5" cy="232.5" r="9" fill="#e2c48a" opacity="0.18"/>
+                            <circle cx="307.5" cy="232.5" r="3.5" fill="#fbf1dc"/>
                         </g>
                     </svg>
                 </div>
