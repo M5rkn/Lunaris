@@ -29,9 +29,9 @@
 <meta content="https://lunaris-xi.vercel.app/og-image.jpg" name="twitter:image">
 
 <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='80' font-size='80'&gt;🌙&lt;/text&gt;&lt;/svg&gt;" rel="icon">
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link as="font" crossorigin="" href="/fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="" href="/fonts/outfit-latin-wght-normal.woff2" rel="preload" type="font/woff2">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
         :root {
             /* Lunaris — warm moon palette */
@@ -698,6 +698,9 @@
             overflow: hidden;
         }
 
+        .service-card:last-child {
+            grid-column: span 2;
+        }
         .service-card {
             background: #100e0c;
             padding: 40px 32px;
@@ -862,6 +865,9 @@
 
             .services-grid {
                 grid-template-columns: 1fr;
+            }
+            .service-card:last-child {
+                grid-column: auto;
             }
 
             .section-title {
@@ -1181,7 +1187,7 @@
 <div class="about-content">
 <div class="about-text">
 <div class="about-highlight fade-in-section">
-<p>I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript, and build Telegram bots for automation.</p>
+<p>I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript.</p>
 </div>
 <p class="fade-in-section">I constantly learn new technologies and improve my skills. I believe that clean code and attention to detail are the foundation of any successful project.</p>
 </div>
@@ -1223,17 +1229,10 @@
 <span class="skill-tag">PostgreSQL</span>
 </div>
 </div>
-<div class="skill-category fade-in-section">
-<h4>Telegram Bots</h4>
-<div class="skill-tags">
-<span class="skill-tag">aiogram</span>
-<span class="skill-tag">node-telegram-bot-api</span>
-<span class="skill-tag">Bot API</span>
 </div>
 </div>
 </div>
-</div>
-</div>
+
 </section>
 <!-- Секция Услуги -->
 <section class="section fade-in-section" id="services">
@@ -1245,13 +1244,6 @@
 </div>
 <h3>Web Applications</h3>
 <p>Development of modern single-page applications and multi-page websites with responsive design</p>
-</div>
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M21 11c0 5.523-4.477 10-10 10S1 16.523 1 11 5.477 1 11 1s10 4.477 10 10z"></path><path d="M12 7v4l3 3"></path></svg>
-</div>
-<h3>Telegram Bots</h3>
-<p>Creating bots of any complexity: from simple informational to full-fledged online stores</p>
 </div>
 <div class="service-card fade-in-section">
 <div class="service-icon">

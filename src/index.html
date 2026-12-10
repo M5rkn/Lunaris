@@ -6,8 +6,8 @@
     <title>Lunaris</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Lunaris — веб-разработчик, создаю современные веб-приложения и Telegram-ботов">
-    <meta name="keywords" content="веб-разработчик, frontend, backend, Telegram боты, JavaScript, React, Node.js">
+    <meta name="description" content="Lunaris — веб-разработчик, создаю современные веб-приложения и сайты для бизнеса">
+    <meta name="keywords" content="веб-разработчик, frontend, backend, сайты для бизнеса, JavaScript, React, Node.js">
     <meta name="author" content="Lunaris">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0c0b0a">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://yourdomain.com/">
     <meta property="og:title" content="Lunaris — Веб-разработчик">
-    <meta property="og:description" content="Создаю современные веб-приложения и Telegram-ботов">
+    <meta property="og:description" content="Создаю современные веб-приложения и сайты для бизнеса">
     <meta property="og:image" content="https://yourdomain.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -27,14 +27,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://yourdomain.com/">
     <meta name="twitter:title" content="Lunaris — Веб-разработчик">
-    <meta name="twitter:description" content="Создаю современные веб-приложения и Telegram-ботов">
+    <meta name="twitter:description" content="Создаю современные веб-приложения и сайты для бизнеса">
     <meta name="twitter:image" content="https://yourdomain.com/twitter-image.png">
     <meta name="twitter:creator" content="@yourusername">
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🌙</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/fonts.css">
 
     <style>
         :root {
@@ -702,6 +702,9 @@
             overflow: hidden;
         }
 
+        .service-card:last-child {
+            grid-column: span 2;
+        }
         .service-card {
             background: #100e0c;
             padding: 40px 32px;
@@ -866,6 +869,9 @@
 
             .services-grid {
                 grid-template-columns: 1fr;
+            }
+            .service-card:last-child {
+                grid-column: auto;
             }
 
             .section-title {
@@ -1190,7 +1196,7 @@
         <div class="about-content">
             <div class="about-text">
                 <div class="about-highlight fade-in-section">
-                    <p data-lang-ru="Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript, а для автоматизации делаю Telegram-ботов." data-lang-en="I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript, and build Telegram bots for automation." data-lang-de="Ich bin Full-Stack-Entwickler: Ich begleite ein Projekt von der Idee und dem Design bis zum Launch – Frontend, Backend, Formulare, Integrationen und Deployment. Ich arbeite mit Next.js, React und TypeScript und entwickle Telegram-Bots für die Automatisierung." data-lang-uk="Я full-stack розробник: веду проєкт від ідеї та дизайну до запуску — фронтенд, бекенд, форми, інтеграції та деплой. Пишу на Next.js, React і TypeScript, а для автоматизації створюю Telegram-ботів.">Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript, а для автоматизации делаю Telegram-ботов.</p>
+                    <p data-lang-ru="Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript." data-lang-en="I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript." data-lang-de="Ich bin Full-Stack-Entwickler: Ich begleite ein Projekt von der Idee und dem Design bis zum Launch – Frontend, Backend, Formulare, Integrationen und Deployment. Ich arbeite mit Next.js, React und TypeScript." data-lang-uk="Я full-stack розробник: веду проєкт від ідеї та дизайну до запуску — фронтенд, бекенд, форми, інтеграції та деплой. Пишу на Next.js, React і TypeScript.">Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript.</p>
                 </div>
                 <p class="fade-in-section" data-lang-ru="Постоянно изучаю новые технологии и совершенствую свои навыки. Считаю, что чистый код и внимание к деталям — основа любого успешного проекта." data-lang-en="I constantly learn new technologies and improve my skills. I believe that clean code and attention to detail are the foundation of any successful project." data-lang-de="Ich lerne ständig neue Technologien und verbessere meine Fähigkeiten. Ich glaube, dass sauberer Code und Liebe zum Detail die Grundlage jedes erfolgreichen Projekts sind." data-lang-uk="Постійно вивчаю нові технології та вдосконалюю свої навички. Вважаю, що чистий код і увага до деталей — основа будь-якого успішного проєкту.">Постоянно изучаю новые технологии и совершенствую свои навыки. Считаю, что чистый код и внимание к деталям — основа любого успешного проекта.</p>
             </div>
@@ -1232,13 +1238,6 @@
                             <span class="skill-tag">PostgreSQL</span>
                         </div>
                     </div>
-                    <div class="skill-category fade-in-section">
-                        <h4 data-lang-ru="Telegram Боты" data-lang-en="Telegram Bots" data-lang-de="Telegram-Bots" data-lang-uk="Telegram Боти">Telegram Боты</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">aiogram</span>
-                            <span class="skill-tag">node-telegram-bot-api</span>
-                            <span class="skill-tag">Bot API</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1256,14 +1255,7 @@
                 <h3 data-lang-ru="Веб-приложения" data-lang-en="Web Applications" data-lang-de="Webanwendungen" data-lang-uk="Веб-додатки">Веб-приложения</h3>
                 <p data-lang-ru="Разработка современных одностраничных приложений и многостраничных сайтов с адаптивным дизайном" data-lang-en="Development of modern single-page applications and multi-page websites with responsive design" data-lang-de="Entwicklung moderner Single-Page-Anwendungen und mehrseitiger Websites mit responsivem Design" data-lang-uk="Розробка сучасних односторінкових додатків і багатосторінкових сайтів з адаптивним дизайном">Разработка современных одностраничных приложений и многостраничных сайтов с адаптивным дизайном</p>
             </div>
-            <div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11c0 5.523-4.477 10-10 10S1 16.523 1 11 5.477 1 11 1s10 4.477 10 10z"/><path d="M12 7v4l3 3"/></svg>
-                </div>
-                <h3 data-lang-ru="Telegram Боты" data-lang-en="Telegram Bots" data-lang-de="Telegram-Bots" data-lang-uk="Telegram Боти">Telegram Боты</h3>
-                <p data-lang-ru="Создание ботов любой сложности: от простых информационных до полноценных интернет-магазинов" data-lang-en="Creating bots of any complexity: from simple informational to full-fledged online stores" data-lang-de="Erstellung von Bots jeder Komplexität: von einfachen Informationsbots bis hin zu vollwertigen Online-Shops" data-lang-uk="Створення ботів будь-якої складності: від простих інформаційних до повноцінних інтернет-магазинів">Создание ботов любой сложности: от простых информационных до полноценных интернет-магазинов</p>
-            </div>
-            <div class="service-card fade-in-section">
+<div class="service-card fade-in-section">
                 <div class="service-icon">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                 </div>
