@@ -89,11 +89,6 @@ REMEMBER_JS = """        // Язык задаётся адресом стран�
 
 """
 
-ANALYTICS_HTML = """
-    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-    <script defer src="/_vercel/insights/script.js"></script>
-"""
-
 LANG_LINK_CSS = """
         a.lang-btn {
             display: inline-block;
@@ -187,10 +182,6 @@ def build_page(src_html: str, lang: str, page: str) -> str:
     for code in LANGS:
         head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=BASE + cfg["path"].format(lang=code)))
     head.append(soup.new_tag("link", rel="alternate", hreflang="x-default", href=BASE + cfg["root"]))
-
-    # статистика посещений Vercel Web Analytics (без cookie). Показывает данные, когда включена во вкладке Analytics проекта
-    analytics = BeautifulSoup(ANALYTICS_HTML, "html.parser")
-    soup.body.append(analytics)
 
     # стили для кнопок-ссылок
     style = head.find("style")
