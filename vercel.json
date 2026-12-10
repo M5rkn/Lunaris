@@ -3,8 +3,196 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "de"
+        }
+      ],
+      "destination": "/de/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "destination": "/uk/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^(ru|be|kk)"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^uk"
+        }
+      ],
+      "destination": "/uk/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^de"
+        }
+      ],
+      "destination": "/de/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "de"
+        }
+      ],
+      "destination": "/de/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "destination": "/uk/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^(ru|be|kk)"
+        }
+      ],
+      "destination": "/ru/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^uk"
+        }
+      ],
+      "destination": "/uk/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^de"
+        }
+      ],
+      "destination": "/de/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/en/projects/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
