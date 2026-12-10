@@ -89,6 +89,11 @@ REMEMBER_JS = """        // Язык задаётся адресом стран�
 
 """
 
+ANALYTICS_HTML = """
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+"""
+
 LANG_LINK_CSS = """
         a.lang-btn {
             display: inline-block;
@@ -164,12 +169,14 @@ def build_page(src_html: str, lang: str, page: str) -> str:
     set_meta("name", "twitter:url", url)
     set_meta("name", "twitter:title", title)
     set_meta("name", "twitter:description", description)
-    set_meta("name", "twitter:card", "summary")
-    # картинок og-image.png / twitter-image.png на сайте нет, а ссылки вели на yourdomain.com
-    for key in ("og:image", "og:image:width", "og:image:height"):
-        drop_meta("property", key)
-    for key in ("twitter:image", "twitter:creator"):
-        drop_meta("name", key)
+    set_meta("name", "twitter:card", "summary_large_image")
+    image = f"{BASE}/og-image.jpg"
+    set_meta("property", "og:image", image)
+    set_meta("property", "og:image:width", "1200")
+    set_meta("property", "og:image:height", "630")
+    set_meta("property", "og:image:alt", "Lunaris — websites that bring clients to your business")
+    set_meta("name", "twitter:image", image)
+    drop_meta("name", "twitter:creator")  # был заглушкой @yourusername
 
     for code in LANGS:
         if code != lang:
@@ -180,6 +187,10 @@ def build_page(src_html: str, lang: str, page: str) -> str:
     for code in LANGS:
         head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=BASE + cfg["path"].format(lang=code)))
     head.append(soup.new_tag("link", rel="alternate", hreflang="x-default", href=BASE + cfg["root"]))
+
+    # статистика посещений Vercel Web Analytics (без cookie). Показывает данные, когда включена во вкладке Analytics проекта
+    analytics = BeautifulSoup(ANALYTICS_HTML, "html.parser")
+    soup.body.append(analytics)
 
     # стили для кнопок-ссылок
     style = head.find("style")
@@ -273,6 +284,21 @@ def write_redirects() -> None:
     print("updated redirects in", target)
 
 
+def sitemap_xml() -> str:
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for page, cfg in PAGES.items():
+        for lang in LANGS:
+            lines.append("  <url>")
+            lines.append(f"    <loc>{BASE}{cfg['path'].format(lang=lang)}</loc>")
+            for code in LANGS:
+                lines.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{BASE}{cfg["path"].format(lang=code)}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{cfg["root"]}"/>')
+            lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     out_root = DIST
     out_root.mkdir(exist_ok=True)
@@ -292,6 +318,8 @@ def main() -> int:
         (out_root / name).write_text(
             ROOT_FALLBACK.format(base=BASE, alternates=alternates, suffix=suffix, title=title, root=root),
             encoding="utf-8")
+    (out_root / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
+    (out_root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     write_redirects()
     print("built root fallbacks")
     return 0
