@@ -3,6 +3,7 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 // На хостинге (Vercel) у всех файлов одинаковая дата изменения, поэтому
 // стандартный ETag (размер + дата) не меняется, если новый файл того же размера,
@@ -20,19 +21,20 @@ const fileOptions = {
     setHeaders: noCache,
 };
 
-// Раздаём статические файлы из текущей директории
-app.use(express.static(__dirname, fileOptions));
+// Раздаём статические файлы из папки public (страницы /ru/ /en/ /de/ /uk/ собирает build.py)
+// (на Vercel express.static не используется: папку public/ отдаёт CDN)
+app.use(express.static(PUBLIC_DIR, fileOptions));
 
 // Главный маршрут - index.html
 app.get('/', (req, res) => {
     noCache(res);
-    res.sendFile(path.join(__dirname, 'index.html'), { lastModified: false });
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'), { lastModified: false });
 });
 
 // Маршрут для projects.html
 app.get('/projects.html', (req, res) => {
     noCache(res);
-    res.sendFile(path.join(__dirname, 'projects.html'), { lastModified: false });
+    res.sendFile(path.join(PUBLIC_DIR, 'projects.html'), { lastModified: false });
 });
 
 // Запуск сервера

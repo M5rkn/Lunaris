@@ -2,9 +2,9 @@
 """Собирает отдельные страницы /ru/ /en/ /de/ /uk/ (и /xx/projects/) из src/index.html и src/projects.html
 и пишет vercel.i18n.json.
 
-Запуск:  python3 build.py            (результат попадает в dist/, редиректы — в dist/vercel.i18n.json)
-         python3 build.py --out .    (собрать прямо в корень репозитория; редиректы вшиваются в vercel.json,
-                                      остальные его настройки, например headers, сохраняются)
+Запуск:  python3 build.py
+         Страницы попадают в public/, а правила редиректа вшиваются в vercel.json
+         (остальные его настройки, например headers, сохраняются).
 
 Что делает для каждого языка:
   * подставляет перевод из data-lang-* прямо в HTML (поисковики видят готовый текст, без подмены скриптом);
@@ -26,7 +26,7 @@ FORMATTER = HTMLFormatter(entity_substitution=EntitySubstitution.substitute_xml,
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src" / "index.html"
-DIST = ROOT / "dist"
+DIST = ROOT / "public"   # Vercel отдаёт папку public/ через CDN (express.static на Vercel не работает)
 BASE = "https://lunaris-xi.vercel.app"
 LANGS = ["ru", "en", "de", "uk"]
 LABEL = {"ru": "RU", "en": "EN", "de": "DE", "uk": "UK"}
@@ -263,23 +263,18 @@ def vercel_config() -> dict:
     return {"$schema": "https://openapi.vercel.sh/vercel.json", "redirects": rules}
 
 
-def write_redirects(out: pathlib.Path) -> None:
+def write_redirects() -> None:
     config = vercel_config()
-    target = out / "vercel.json"
-    if target.exists():
-        current = json.loads(target.read_text(encoding="utf-8"))
-        current["redirects"] = config["redirects"]
-        target.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("updated redirects in", target)
-    else:
-        (out / "vercel.i18n.json").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("built", out / "vercel.i18n.json")
+    target = ROOT / "vercel.json"
+    current = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    current.setdefault("$schema", config["$schema"])
+    current["redirects"] = config["redirects"]
+    target.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("updated redirects in", target)
 
 
 def main() -> int:
     out_root = DIST
-    if "--out" in sys.argv:
-        out_root = (pathlib.Path.cwd() / sys.argv[sys.argv.index("--out") + 1]).resolve()
     out_root.mkdir(exist_ok=True)
     for page, cfg in PAGES.items():
         src_html = (ROOT / cfg["src"]).read_text(encoding="utf-8")
@@ -297,7 +292,7 @@ def main() -> int:
         (out_root / name).write_text(
             ROOT_FALLBACK.format(base=BASE, alternates=alternates, suffix=suffix, title=title, root=root),
             encoding="utf-8")
-    write_redirects(out_root)
+    write_redirects()
     print("built root fallbacks")
     return 0
 
