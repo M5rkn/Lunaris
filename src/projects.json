@@ -1,0 +1,63 @@
+[
+  {
+    "id": "noctis", "name": "Noctis Auto Atelier", "url": "https://noctis-detailing.vercel.app/", "featured": true,
+    "tags": ["Next.js", "React", "Tailwind CSS"],
+    "type": {"ru": "Автодетейлинг", "en": "Auto detailing", "de": "Autoaufbereitung", "uk": "Автодетейлінг"},
+    "text": {
+      "ru": "Сайт студии премиального детейлинга: услуги с ценами, слайдер «до/после», галерея с фильтрами и форма записи.",
+      "en": "Premium auto detailing studio website: services with pricing, before/after slider, filterable gallery and appointment form.",
+      "de": "Website für ein Premium-Autopflegestudio: Leistungen mit Preisen, Vorher/Nachher-Slider, filterbare Galerie und Terminformular.",
+      "uk": "Сайт студії преміального детейлінгу: послуги з цінами, слайдер «до/після», галерея з фільтрами та форма запису."}
+  },
+  {
+    "id": "elora", "name": "ÉLORA Beauty Studio", "url": "https://elora-beauty-studio-eta.vercel.app/", "featured": true,
+    "tags": ["Next.js", "React", "Tailwind CSS"],
+    "type": {"ru": "Салон красоты", "en": "Beauty salon", "de": "Schönheitssalon", "uk": "Салон краси"},
+    "text": {
+      "ru": "Сайт салона красоты: услуги и прайс, мастера, слайдер «до/после» с фильтрами, галерея и запись в 4 шага.",
+      "en": "Beauty studio website: services and prices, specialists, filterable before/after slider, gallery and 4-step booking.",
+      "de": "Website für ein Beauty-Studio: Leistungen und Preise, Spezialisten, filterbarer Vorher/Nachher-Slider, Galerie und Buchung in 4 Schritten.",
+      "uk": "Сайт салону краси: послуги та прайс, майстри, слайдер «до/після» з фільтрами, галерея та запис у 4 кроки."}
+  },
+  {
+    "id": "maison-etoile", "name": "MAISON ÉTOILE", "url": "https://maison-etoile-nine.vercel.app/", "featured": true,
+    "tags": ["Next.js", "TypeScript", "Motion"],
+    "type": {"ru": "Ресторан", "en": "Restaurant", "de": "Restaurant", "uk": "Ресторан"},
+    "text": {
+      "ru": "Сайт ресторана высокой кухни: меню с фильтрами и карточками блюд, полноэкранная галерея и форма бронирования столика.",
+      "en": "Fine dining restaurant website: filterable menu with dish details, full-screen gallery and a table reservation form.",
+      "de": "Website für ein Fine-Dining-Restaurant: filterbares Menü mit Gerichtsdetails, Vollbild-Galerie und Formular zur Tischreservierung.",
+      "uk": "Сайт ресторану високої кухні: меню з фільтрами та картками страв, повноекранна галерея та форма бронювання столика."}
+  },
+  {
+    "id": "vanta", "name": "VANTA Fitness Club", "url": "https://vanta-fitness-club.vercel.app/", "featured": true,
+    "tags": ["Next.js", "React", "Tailwind CSS"],
+    "type": {"ru": "Фитнес-клуб", "en": "Fitness club", "de": "Fitnessclub", "uk": "Фітнес-клуб"},
+    "text": {
+      "ru": "Сайт фитнес-клуба: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами и запись на пробную тренировку.",
+      "en": "Fitness club website: programs, coaches, memberships with a monthly/annual toggle, filterable schedule and free trial booking.",
+      "de": "Website für einen Fitnessclub: Programme, Coaches, Mitgliedschaften mit Monats-/Jahres-Umschalter, filterbarer Kursplan und Probetraining-Buchung.",
+      "uk": "Сайт фітнес-клубу: програми, тренери, абонементи з перемиканням місяць/рік, розклад із фільтрами та запис на пробне тренування."}
+  },
+  {
+    "id": "atelier-09", "name": "ATELIER 09", "url": "https://atelier-09.vercel.app/", "featured": false,
+    "tags": ["Next.js", "React", "Tailwind CSS"],
+    "type": {"ru": "Интернет-магазин", "en": "Online store", "de": "Onlineshop", "uk": "Інтернет-магазин"},
+    "text": {
+      "ru": "Интернет-магазин одежды: каталог с фильтрами и сортировкой, выбор цвета, поиск, избранное и корзина, коллекции.",
+      "en": "Fashion online store: catalogue with filters and sorting, colour selection, search, favourites, cart and collections.",
+      "de": "Mode-Onlineshop: Katalog mit Filtern und Sortierung, Farbauswahl, Suche, Favoriten, Warenkorb und Kollektionen.",
+      "uk": "Інтернет-магазин одягу: каталог із фільтрами та сортуванням, вибір кольору, пошук, обране, кошик і колекції."}
+  },
+  {
+    "id": "nexus", "name": "NEXUS — AI Analytics", "url": "https://nexus-landing-mark-182d.vercel.app/", "featured": false,
+    "github": "https://github.com/M5rkn/nexus_landing",
+    "tags": ["JavaScript", "Three.js", "Supabase"],
+    "type": {"ru": "Лендинг стартапа", "en": "Startup landing page", "de": "Startup-Landingpage", "uk": "Лендинг стартапу"},
+    "text": {
+      "ru": "Лендинг аналитической платформы: анимированная 3D-сеть частиц и форма раннего доступа с сохранением заявок в базе.",
+      "en": "Landing page for an analytics platform: animated 3D particle network and an early access form that saves sign-ups to a database.",
+      "de": "Landingpage für eine Analyseplattform: animiertes 3D-Partikelnetz und ein Early-Access-Formular, das Anmeldungen in einer Datenbank speichert.",
+      "uk": "Лендинг аналітичної платформи: анімована 3D-мережа частинок і форма раннього доступу зі збереженням заявок у базі."}
+  }
+]

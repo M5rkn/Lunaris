@@ -10,6 +10,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 // и браузер продолжает показывать старую версию. Отключаем ETag и Last-Modified
 // и просим браузер всегда загружать файлы заново.
 app.set('etag', false);
+app.disable('x-powered-by');
 
 const noCache = (res) => {
     res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
@@ -35,6 +36,14 @@ app.get('/', (req, res) => {
 app.get('/projects.html', (req, res) => {
     noCache(res);
     res.sendFile(path.join(PUBLIC_DIR, 'projects.html'), { lastModified: false });
+});
+
+// Несуществующий адрес — своя страница 404 (её собирает build.py)
+app.use((req, res) => {
+    noCache(res);
+    res.status(404).sendFile(path.join(__dirname, 'public', '404.html'), { lastModified: false }, (err) => {
+        if (err && !res.headersSent) res.type('text').send('404');
+    });
 });
 
 // Запуск сервера

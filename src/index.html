@@ -69,7 +69,7 @@
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Inter', sans-serif;
         }
 
         /* Главная секция - новый дизайн */
@@ -115,9 +115,10 @@
         }
 
         .hero-title {
-            font-size: 4.5rem;
-            font-weight: 800;
-            line-height: 1.1;
+            font-size: clamp(2.5rem, 5vw, 4.25rem);
+            font-weight: 700;
+            line-height: 1.06;
+            text-wrap: balance;
             margin-bottom: 20px;
             letter-spacing: -0.03em;
         }
@@ -128,8 +129,8 @@
 
         .hero-description {
             font-size: 1.15rem;
-            color: rgba(var(--text-rgb), 0.5);
-            line-height: 1.8;
+            color: rgba(var(--text-rgb), 0.72);
+            line-height: 1.7;
             margin-bottom: 40px;
         }
 
@@ -137,42 +138,6 @@
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 16px 32px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Inter', sans-serif;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--on-accent);
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-deep);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--line-strong);
-        }
-
-        .btn-secondary:hover {
-            background: var(--surface);
-            border-color: var(--line-strong);
         }
 
         .hero-visual {
@@ -287,21 +252,6 @@
             margin-top: 40px;
         }
 
-        .hero-email {
-            margin-top: 16px;
-            font-size: 0.95rem;
-        }
-
-        .hero-email a {
-            color: rgba(var(--text-rgb), 0.6);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .hero-email a:hover {
-            color: var(--accent);
-        }
-
         .social-link {
             width: 48px;
             height: 48px;
@@ -339,69 +289,9 @@
             mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
         }
 
-        /* Навигация */
-        .nav-menu {
-            position: fixed;
-            top: 24px;
-            left: 24px;
-            z-index: 1000;
-            display: flex;
-            gap: 12px;
-        }
+        
 
-        .nav-link {
-            padding: 10px 18px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 10px;
-            color: rgba(var(--text-rgb), 0.7);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            background: rgba(var(--accent-rgb), 0.2);
-            border-color: rgba(var(--accent-rgb), 0.5);
-            color: var(--text);
-        }
-
-        /* Переключатель языков */
-        .lang-switcher {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 1000;
-            display: flex;
-            gap: 6px;
-        }
-
-        .lang-btn {
-            padding: 8px 14px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 8px;
-            color: rgba(var(--text-rgb), 0.5);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn:hover {
-            background: rgba(var(--text-rgb), 0.1);
-            color: rgba(var(--text-rgb), 0.8);
-        }
-
-        .lang-btn.active {
-            background: var(--accent);
-            border-color: transparent;
-            color: var(--on-accent);
-        }
+        
 
         /* Кастомный курсор: двигается только через transform (без layout), цикл анимации работает лишь пока мышь движется */
         .cursor {
@@ -579,7 +469,7 @@
         }
 
         .about-text p {
-            color: rgba(var(--text-rgb), 0.6);
+            color: rgba(var(--text-rgb), 0.72);
             font-size: 1.1rem;
             line-height: 1.9;
             margin-bottom: 24px;
@@ -701,10 +591,6 @@
             border-radius: 16px;
             overflow: hidden;
         }
-
-        .service-card:last-child {
-            grid-column: span 2;
-        }
         .service-card {
             background: #100e0c;
             padding: 40px 32px;
@@ -760,8 +646,8 @@
         }
 
         .service-card p {
-            color: rgba(var(--text-rgb), 0.5);
-            font-size: 0.925rem;
+            color: rgba(var(--text-rgb), 0.68);
+            font-size: 1rem;
             line-height: 1.7;
         }
 
@@ -813,13 +699,7 @@
         }
 
         @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-            }
 
-            .hero-title {
-                font-size: 2.5rem;
-            }
 
             .hero-description {
                 font-size: 1rem;
@@ -870,24 +750,9 @@
             .services-grid {
                 grid-template-columns: 1fr;
             }
-            .service-card:last-child {
-                grid-column: auto;
-            }
 
             .section-title {
                 font-size: 2rem;
-            }
-
-            .lang-switcher {
-                top: auto;
-                bottom: 20px;
-                right: 50%;
-                transform: translateX(50%);
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(10px);
-                padding: 8px 12px;
-                border-radius: 20px;
-                border: 1px solid rgba(var(--text-rgb), 0.1);
             }
         }
 
@@ -901,9 +766,6 @@
                 font-size: 0.75rem;
             }
 
-            .hero-title {
-                font-size: 2rem;
-            }
 
             .hero-description {
                 font-size: 0.95rem;
@@ -913,13 +775,6 @@
             .hero-buttons {
                 flex-direction: column;
                 width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 14px 24px;
-                font-size: 0.95rem;
             }
 
             .hero-social {
@@ -979,28 +834,17 @@
             }
         }
 
-        /* Анимация появления */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
+        
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
 
         /* Плавное появление при скролле */
-        .fade-in-section {
+        .js .fade-in-section {
             opacity: 0;
-            transform: translateY(60px);
+            transform: translateY(24px);
             transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .fade-in-section.visible {
+        .js .fade-in-section.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -1015,100 +859,103 @@
             50% { transform: scale(1.1); opacity: 0.8; }
         }
 
-        /* Эффект печатной машинки */
-        .typewriter-text {
-            display: inline;
-        }
-
-        @media (max-width: 768px) {
-            .typewriter-text {
-                border-right: none !important;
-                animation: none !important;
-                white-space: normal !important;
-            }
-        }
-
-        .typewriter {
-            overflow: hidden;
-            border-right: 3px solid var(--accent);
-            white-space: nowrap;
-            animation: typing 3.5s steps(30) forwards, blink 0.75s step-end infinite;
-        }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
+        
 
         /* Магнитные кнопки */
         .magnetic-btn {
             transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        /* Dark ink on gold surfaces */
-        .project-card:hover .project-icon svg,
-        .scroll-to-top svg { stroke: var(--on-accent); }
+        /* Главная: доработки */
+        .hero-title { color: var(--text); }
+        .hero-hello {
+            margin-bottom: 14px;
+            color: var(--accent-soft);
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+        #home { max-width: 1280px; margin: 0 auto; padding-left: 40px; padding-right: 40px; grid-template-columns: 1.15fr 1fr; }
+        .hero-content { max-width: 640px; }
+        .section { min-height: 0; padding: 120px 40px; }
+        #work, #services, #about { align-items: stretch; }
+        #work > .section-title, #services > .section-title, #about > .section-title {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            text-align: left;
+            letter-spacing: -0.01em;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            color: var(--text);
+            text-wrap: balance;
+        }
+        #work .work-more { align-self: center; }
+        .services-grid, .about-content { max-width: 1200px; width: 100%; margin: 0 auto; }
+        .about-content { align-items: start; gap: 80px; }
+        .stat-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: rgba(var(--text-rgb), 0.65); }
+        .stat-number { font-weight: 700; }
+        .skill-category h4 { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+        .skill-tag { font-size: 0.85rem; }
+
+        @media (max-width: 1000px) {
+            .about-content { grid-template-columns: 1fr; gap: 48px; }
+        }
+        @media (max-width: 900px) {
+            #home { min-height: 0; padding: 120px 40px 60px; grid-template-columns: 1fr; }
+            .hero-content { max-width: none; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 80px 20px; }
+            #home { padding: 104px 20px 48px; }
+            .hero-buttons .btn { width: 100%; }
+            .about-content { padding: 0; }
+            .services-grid { gap: 1px; }
+            .service-card { padding: 28px 22px; }
+            .service-icon { margin-bottom: 18px; }
+        }
     </style>
+    <link rel="stylesheet" href="/site.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+    <!--@header-->
+
     <!-- Фоновые эффекты -->
     <div class="grid-bg"></div>
     <div class="stars" id="stars"></div>
     <div class="particles" id="particles"></div>
 
-    <!-- Переключатель языков -->
-    <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="de">DE</button>
-        <button class="lang-btn" data-lang="uk">UK</button>
-    </div>
-
-    <!-- Навигация -->
-    <div class="nav-menu">
-        <a class="nav-link active" data-lang-ru="Главная" data-lang-en="Home" data-lang-de="Startseite" data-lang-uk="Головна" href="#home">Главная</a>
-        <a class="nav-link" data-lang-ru="Обо мне" data-lang-en="About" data-lang-de="Über mich" data-lang-uk="Про мене" href="#about">Обо мне</a>
-        <a class="nav-link" data-lang-ru="Услуги" data-lang-en="Services" data-lang-de="Dienstleistungen" data-lang-uk="Послуги" href="#services">Услуги</a>
-        <a class="nav-link" data-lang-ru="Проекты" data-lang-en="Projects" data-lang-de="Projekte" data-lang-uk="Проєкти" href="projects.html">Проекты</a>
-    </div>
-
     <!-- Кастомный курсор -->
-    <div class="cursor">
+    <div class="cursor" aria-hidden="true">
         <div class="cursor-dot"></div>
         <div class="cursor-circle"></div>
     </div>
 
-    <!-- Главная секция -->
+    <main id="main">
+    <!-- Первый экран -->
     <section id="home">
         <div class="hero-content">
             <div class="hero-label">
-                <span data-lang-ru="Доступен для работы" data-lang-en="Available for work" data-lang-de="Verfügbar für Arbeit" data-lang-uk="Доступний для роботи">Доступен для работы</span>
+                <span data-lang-ru="Беру новые проекты" data-lang-en="Taking on new projects" data-lang-de="Offen für neue Projekte" data-lang-uk="Беру нові проєкти">Беру новые проекты</span>
             </div>
-            <h1 class="hero-title"><span class="typewriter-text" data-lang-ru="Привет, я <span>Lunaris</span>" data-lang-en="Hi, I'm <span>Lunaris</span>" data-lang-de="Hallo, ich bin <span>Lunaris</span>" data-lang-uk="Привіт, я <span>Lunaris</span>">Привет, я <span>Lunaris</span></span></h1>
-            <p class="hero-description fade-in-section" data-lang-ru="Делаю сайты для бизнеса — от лендинга до полноценного веб-приложения. Быстрые, адаптивные и продуманные до мелочей." data-lang-en="I build websites for businesses — from landing pages to full web applications. Fast, responsive and thought through to the last detail." data-lang-de="Ich entwickle Websites für Unternehmen – von der Landingpage bis zur vollständigen Webanwendung. Schnell, responsiv und bis ins Detail durchdacht." data-lang-uk="Створюю сайти для бізнесу — від лендингу до повноцінного вебзастосунку. Швидкі, адаптивні та продумані до дрібниць.">Делаю сайты для бизнеса — от лендинга до полноценного веб-приложения. Быстрые, адаптивные и продуманные до мелочей.</p>
-            <div class="hero-buttons fade-in-section">
-                <a href="https://t.me/Marklill" class="btn btn-primary magnetic-btn">
-                    <span data-lang-ru="Связаться со мной" data-lang-en="Contact Me" data-lang-de="Kontaktieren" data-lang-uk="Зв'язатися">Связаться со мной</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="projects.html" class="btn btn-secondary magnetic-btn" data-lang-ru="Мои проекты" data-lang-en="My Projects" data-lang-de="Meine Projekte" data-lang-uk="Мої проєкти">Мои проекты</a>
+            <p class="hero-hello" data-lang-ru="Привет, я Lunaris" data-lang-en="Hi, I’m Lunaris" data-lang-de="Hallo, ich bin Lunaris" data-lang-uk="Привіт, я Lunaris">Привет, я Lunaris</p>
+            <h1 class="hero-title" data-lang-ru="Сайты, которые приводят &lt;span&gt;клиентов&lt;/span&gt; вашему бизнесу" data-lang-en="Websites that bring &lt;span&gt;clients&lt;/span&gt; to your business" data-lang-de="Websites, die Ihrem Unternehmen &lt;span&gt;Kunden&lt;/span&gt; bringen" data-lang-uk="Сайти, які приводять &lt;span&gt;клієнтів&lt;/span&gt; вашому бізнесу">Сайты, которые приводят &lt;span&gt;клиентов&lt;/span&gt; вашему бизнесу</h1>
+            <p class="hero-description" data-lang-ru="От лендинга до полноценного веб-приложения. Индивидуальный дизайн, быстрая загрузка, удобно на телефоне." data-lang-en="From a landing page to a full web application. Custom design, fast loading, easy to use on a phone." data-lang-de="Von der Landingpage bis zur vollständigen Webanwendung. Individuelles Design, schnelle Ladezeit, bequem auf dem Smartphone." data-lang-uk="Від лендингу до повноцінного вебзастосунку. Індивідуальний дизайн, швидке завантаження, зручно на телефоні.">От лендинга до полноценного веб-приложения. Индивидуальный дизайн, быстрая загрузка, удобно на телефоне.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" data-lang-ru="Обсудить проект" data-lang-en="Discuss your project" data-lang-de="Projekt besprechen" data-lang-uk="Обговорити проєкт">Обсудить проект</a>
+                <a href="#work" class="btn btn-secondary" data-lang-ru="Посмотреть работы" data-lang-en="See my work" data-lang-de="Arbeiten ansehen" data-lang-uk="Переглянути роботи">Посмотреть работы</a>
             </div>
             <div class="hero-social fade-in-section">
-                <a href="https://t.me/Marklill" class="social-link magnetic-btn" title="Telegram">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
+                <a href="https://t.me/Marklill" class="social-link magnetic-btn" title="Telegram" aria-label="Telegram">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
                 </a>
-                <a href="https://github.com/M5rkn" class="social-link magnetic-btn" title="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <a href="https://github.com/M5rkn" class="social-link magnetic-btn" title="GitHub" aria-label="GitHub">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
-                <a href="mailto:fun.lunaris@gmail.com" class="social-link magnetic-btn" title="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <a href="mailto:fun.lunaris@gmail.com" class="social-link magnetic-btn" title="Email" aria-label="Email">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 </a>
             </div>
-            <p class="hero-email fade-in-section"><a href="mailto:fun.lunaris@gmail.com">fun.lunaris@gmail.com</a></p>
         </div>
         <div class="hero-visual">
             <div class="hero-avatar-wrapper">
@@ -1174,7 +1021,7 @@
                     </div>
                     <div class="badge-text">
                         <span data-lang-ru="Проектов" data-lang-en="Projects" data-lang-de="Projekte" data-lang-uk="Проєкти">Проектов</span>
-                        <span data-count="6">0</span>
+                        <span data-count="{{count}}">{{count}}</span>
                     </div>
                 </div>
                 <div class="floating-badge badge-2">
@@ -1183,40 +1030,84 @@
                     </div>
                     <div class="badge-text">
                         <span data-lang-ru="Клиентов" data-lang-en="Clients" data-lang-de="Kunden" data-lang-uk="Клієнти">Клиентов</span>
-                        <span data-count="20">0</span>
+                        <span data-count="20" data-suffix="+">20+</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Секция Обо мне -->
-    <section class="section fade-in-section" id="about">
-        <h2 class="section-title" data-lang-ru="Обо мне" data-lang-en="About Me" data-lang-de="Über mich" data-lang-uk="Про мене">Обо мне</h2>
+    <!-- Работы -->
+    <section class="section" id="work">
+        <h2 class="section-title" data-lang-ru="Сайты, которые можно открыть и попробовать" data-lang-en="Websites you can open and try" data-lang-de="Websites zum Öffnen und Ausprobieren" data-lang-uk="Сайти, які можна відкрити й спробувати">Сайты, которые можно открыть и попробовать</h2>
+        <!--@featured-->
+        <a class="btn btn-secondary work-more" href="projects.html" data-lang-ru="Все проекты ({{count}})" data-lang-en="All projects ({{count}})" data-lang-de="Alle Projekte ({{count}})" data-lang-uk="Усі проєкти ({{count}})">Все проекты ({{count}})</a>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section" id="services">
+        <h2 class="section-title" data-lang-ru="Что я могу сделать для вас" data-lang-en="What I can build for you" data-lang-de="Was ich für Sie entwickle" data-lang-uk="Що я можу зробити для вас">Что я могу сделать для вас</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+                <h3 data-lang-ru="Сайт для бизнеса" data-lang-en="Business website" data-lang-de="Unternehmenswebsite" data-lang-uk="Сайт для бізнесу">Сайт для бизнеса</h3>
+                <p data-lang-ru="Услуги, цены, фотографии работ, отзывы и контакты. Клиент за минуту понимает, что вы делаете и как с вами связаться." data-lang-en="Services, prices, photos of your work, reviews and contacts. Visitors see in a minute what you do and how to reach you." data-lang-de="Leistungen, Preise, Fotos Ihrer Arbeit, Bewertungen und Kontakt. Besucher sehen in einer Minute, was Sie anbieten und wie man Sie erreicht." data-lang-uk="Послуги, ціни, фото робіт, відгуки та контакти. Клієнт за хвилину розуміє, що ви робите і як з вами звʼязатися.">Услуги, цены, фотографии работ, отзывы и контакты. Клиент за минуту понимает, что вы делаете и как с вами связаться.</p>
+            </div>
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+                <h3 data-lang-ru="Лендинг" data-lang-en="Landing page" data-lang-de="Landingpage" data-lang-uk="Лендинг">Лендинг</h3>
+                <p data-lang-ru="Одна страница под одну услугу, акцию или рекламу. Всё ведёт к заявке или звонку." data-lang-en="One page for one service, offer or ad campaign. Everything on it leads to an enquiry or a call." data-lang-de="Eine Seite für eine Leistung, ein Angebot oder eine Kampagne. Alles führt zur Anfrage oder zum Anruf." data-lang-uk="Одна сторінка під одну послугу, акцію або рекламу. Усе веде до заявки чи дзвінка.">Одна страница под одну услугу, акцию или рекламу. Всё ведёт к заявке или звонку.</p>
+            </div>
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5h-15z"/><path d="M9 10V6a3 3 0 016 0v4"/></svg></div>
+                <h3 data-lang-ru="Интернет-магазин" data-lang-en="Online store" data-lang-de="Onlineshop" data-lang-uk="Інтернет-магазин">Интернет-магазин</h3>
+                <p data-lang-ru="Каталог с фильтрами, карточки товаров, корзина и подключение оплаты." data-lang-en="Catalogue with filters, product pages, cart and payment integration." data-lang-de="Katalog mit Filtern, Produktseiten, Warenkorb und Zahlungsanbindung." data-lang-uk="Каталог із фільтрами, картки товарів, кошик і підключення оплати.">Каталог с фильтрами, карточки товаров, корзина и подключение оплаты.</p>
+            </div>
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg></div>
+                <h3 data-lang-ru="Онлайн-запись и интеграции" data-lang-en="Online booking and integrations" data-lang-de="Online-Buchung und Integrationen" data-lang-uk="Онлайн-запис та інтеграції">Онлайн-запись и интеграции</h3>
+                <p data-lang-ru="Клиент сам выбирает услугу и время. Заявки приходят туда, где вам удобно: почта, мессенджер, CRM." data-lang-en="Clients pick a service and time themselves. Requests arrive where it suits you: email, messenger or CRM." data-lang-de="Kunden wählen Leistung und Termin selbst. Anfragen kommen dort an, wo es Ihnen passt: E-Mail, Messenger oder CRM." data-lang-uk="Клієнт сам обирає послугу та час. Заявки надходять туди, де вам зручно: пошта, месенджер, CRM.">Клиент сам выбирает услугу и время. Заявки приходят туда, где вам удобно: почта, мессенджер, CRM.</p>
+            </div>
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+                <h3 data-lang-ru="Веб-приложение" data-lang-en="Web application" data-lang-de="Webanwendung" data-lang-uk="Вебзастосунок">Веб-приложение</h3>
+                <p data-lang-ru="Личные кабинеты, панели управления и внутренние сервисы: интерфейс, серверная часть и база данных." data-lang-en="Customer accounts, dashboards and internal tools: interface, server side and database." data-lang-de="Kundenkonten, Dashboards und interne Werkzeuge: Oberfläche, Server und Datenbank." data-lang-uk="Особисті кабінети, панелі керування та внутрішні сервіси: інтерфейс, серверна частина і база даних.">Личные кабинеты, панели управления и внутренние сервисы: интерфейс, серверная часть и база данных.</p>
+            </div>
+            <div class="service-card fade-in-section">
+                <div class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                <h3 data-lang-ru="Редизайн и ускорение" data-lang-en="Redesign and speed-up" data-lang-de="Redesign und Beschleunigung" data-lang-uk="Редизайн і прискорення">Редизайн и ускорение</h3>
+                <p data-lang-ru="Есть старый сайт? Проверю, что мешает клиентам, обновлю дизайн и ускорю загрузку." data-lang-en="Already have a site? I check what gets in your clients’ way, refresh the design and make it load faster." data-lang-de="Sie haben schon eine Website? Ich prüfe, was Ihre Kunden stört, erneuere das Design und verkürze die Ladezeit." data-lang-uk="Є старий сайт? Перевірю, що заважає клієнтам, оновлю дизайн і пришвидшу завантаження.">Есть старый сайт? Проверю, что мешает клиентам, обновлю дизайн и ускорю загрузку.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="section" id="about">
+        <h2 class="section-title" data-lang-ru="Обо мне" data-lang-en="About me" data-lang-de="Über mich" data-lang-uk="Про мене">Обо мне</h2>
         <div class="about-content">
             <div class="about-text">
                 <div class="about-highlight fade-in-section">
                     <p data-lang-ru="Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript." data-lang-en="I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript." data-lang-de="Ich bin Full-Stack-Entwickler: Ich begleite ein Projekt von der Idee und dem Design bis zum Launch – Frontend, Backend, Formulare, Integrationen und Deployment. Ich arbeite mit Next.js, React und TypeScript." data-lang-uk="Я full-stack розробник: веду проєкт від ідеї та дизайну до запуску — фронтенд, бекенд, форми, інтеграції та деплой. Пишу на Next.js, React і TypeScript.">Я full-stack разработчик: веду проект от идеи и дизайна до запуска — фронтенд, бэкенд, формы, интеграции и деплой. Пишу на Next.js, React и TypeScript.</p>
                 </div>
-                <p class="fade-in-section" data-lang-ru="Постоянно изучаю новые технологии и совершенствую свои навыки. Считаю, что чистый код и внимание к деталям — основа любого успешного проекта." data-lang-en="I constantly learn new technologies and improve my skills. I believe that clean code and attention to detail are the foundation of any successful project." data-lang-de="Ich lerne ständig neue Technologien und verbessere meine Fähigkeiten. Ich glaube, dass sauberer Code und Liebe zum Detail die Grundlage jedes erfolgreichen Projekts sind." data-lang-uk="Постійно вивчаю нові технології та вдосконалюю свої навички. Вважаю, що чистий код і увага до деталей — основа будь-якого успішного проєкту.">Постоянно изучаю новые технологии и совершенствую свои навыки. Считаю, что чистый код и внимание к деталям — основа любого успешного проекта.</p>
+                <p class="fade-in-section" data-lang-ru="Вы общаетесь напрямую с тем, кто пишет код: без менеджеров и пересказов. Сначала обсуждаем задачу, потом я показываю дизайн, и только после вашего согласия собираю сайт." data-lang-en="You talk directly to the person who writes the code, with no managers in between. We discuss the task first, then I show you the design, and I build the site only once you are happy with it." data-lang-de="Sie sprechen direkt mit dem, der den Code schreibt, ohne Manager dazwischen. Erst besprechen wir die Aufgabe, dann zeige ich das Design, und erst nach Ihrer Zustimmung baue ich die Website." data-lang-uk="Ви спілкуєтеся напряму з тим, хто пише код: без менеджерів і переказів. Спершу обговорюємо завдання, потім я показую дизайн, і лише після вашої згоди збираю сайт.">Вы общаетесь напрямую с тем, кто пишет код: без менеджеров и пересказов. Сначала обсуждаем задачу, потом я показываю дизайн, и только после вашего согласия собираю сайт.</p>
             </div>
             <div>
                 <div class="about-stats">
                     <div class="stat-item fade-in-section">
-                        <span class="stat-number" data-count="2">0</span>
-                        <span class="stat-label" data-lang-ru="Года опыта" data-lang-en="Years Experience" data-lang-de="Jahre Erfahrung" data-lang-uk="Роки досвіду">Года опыта</span>
+                        <span class="stat-number" data-count="2" data-suffix="+">2+</span>
+                        <span class="stat-label" data-lang-ru="года опыта" data-lang-en="years of experience" data-lang-de="Jahre Erfahrung" data-lang-uk="роки досвіду">года опыта</span>
                     </div>
                     <div class="stat-item fade-in-section">
-                        <span class="stat-number" data-count="6">0</span>
-                        <span class="stat-label" data-lang-ru="Проектов" data-lang-en="Projects" data-lang-de="Projekte" data-lang-uk="Проєкти">Проектов</span>
+                        <span class="stat-number" data-count="{{count}}" data-suffix="">{{count}}</span>
+                        <span class="stat-label" data-lang-ru="сайтов в портфолио" data-lang-en="websites in the portfolio" data-lang-de="Websites im Portfolio" data-lang-uk="сайтів у портфоліо">сайтов в портфолио</span>
                     </div>
                     <div class="stat-item fade-in-section">
-                        <span class="stat-number" data-count="20">0</span>
-                        <span class="stat-label" data-lang-ru="Клиентов" data-lang-en="Clients" data-lang-de="Kunden" data-lang-uk="Клієнти">Клиентов</span>
+                        <span class="stat-number" data-count="20" data-suffix="+">20+</span>
+                        <span class="stat-label" data-lang-ru="клиентов" data-lang-en="clients" data-lang-de="Kunden" data-lang-uk="клієнтів">клиентов</span>
                     </div>
                     <div class="stat-item fade-in-section">
-                        <span class="stat-number" data-count="100">0</span>
-                        <span class="stat-label" data-lang-ru="Успеха" data-lang-en="Success" data-lang-de="Erfolg" data-lang-uk="Успіх">Успеха</span>
+                        <span class="stat-number">3–4</span>
+                        <span class="stat-label" data-lang-ru="дня на типовой сайт" data-lang-en="days for a typical website" data-lang-de="Tage für eine typische Website" data-lang-uk="дні на типовий сайт">дня на типовой сайт</span>
                     </div>
                 </div>
                 <div class="skills-container">
@@ -1238,53 +1129,14 @@
                             <span class="skill-tag">PostgreSQL</span>
                         </div>
                     </div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- Секция Услуги -->
-    <section class="section fade-in-section" id="services">
-        <h2 class="section-title" data-lang-ru="Услуги" data-lang-en="Services" data-lang-de="Dienstleistungen" data-lang-uk="Послуги">Услуги</h2>
-        <div class="services-grid">
-            <div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                </div>
-                <h3 data-lang-ru="Веб-приложения" data-lang-en="Web Applications" data-lang-de="Webanwendungen" data-lang-uk="Веб-додатки">Веб-приложения</h3>
-                <p data-lang-ru="Разработка современных одностраничных приложений и многостраничных сайтов с адаптивным дизайном" data-lang-en="Development of modern single-page applications and multi-page websites with responsive design" data-lang-de="Entwicklung moderner Single-Page-Anwendungen und mehrseitiger Websites mit responsivem Design" data-lang-uk="Розробка сучасних односторінкових додатків і багатосторінкових сайтів з адаптивним дизайном">Разработка современных одностраничных приложений и многостраничных сайтов с адаптивным дизайном</p>
-            </div>
-<div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                </div>
-                <h3 data-lang-ru="Backend API" data-lang-en="Backend API" data-lang-de="Backend-API" data-lang-uk="Backend API">Backend API</h3>
-                <p data-lang-ru="Разработка серверной части приложений, REST API, работа с базами данных" data-lang-en="Development of server-side applications, REST API, database management" data-lang-de="Entwicklung serverseitiger Anwendungen, REST-API, Datenbankverwaltung" data-lang-uk="Розробка серверної частини додатків, REST API, робота з базами даних">Разработка серверной части приложений, REST API, работа с базами данных</p>
-            </div>
-            <div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                </div>
-                <h3 data-lang-ru="Лендинги" data-lang-en="Landing Pages" data-lang-de="Landing Pages" data-lang-uk="Лендінги">Лендинги</h3>
-                <p data-lang-ru="Создание продающих одностраничных сайтов с высокой конверсией" data-lang-en="Creating high-converting single-page landing websites" data-lang-de="Erstellung von konversionsstarken One-Page-Landing-Websites" data-lang-uk="Створення продажних односторінкових сайтів з високою конверсією">Создание продающих одностраничных сайтов с высокой конверсией</p>
-            </div>
-            <div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                </div>
-                <h3 data-lang-ru="Аудит и консультации" data-lang-en="Audit & Consulting" data-lang-de="Audit & Beratung" data-lang-uk="Аудит і консультації">Аудит и консультации</h3>
-                <p data-lang-ru="Проверка существующих проектов, оптимизация производительности, рекомендации по улучшению" data-lang-en="Review of existing projects, performance optimization, improvement recommendations" data-lang-de="Überprüfung bestehender Projekte, Leistungsoptimierung, Verbesserungsempfehlungen" data-lang-uk="Перевірка існуючих проєктів, оптимізація продуктивності, рекомендації щодо покращення">Проверка существующих проектов, оптимизация производительности, рекомендации по улучшению</p>
-            </div>
-            <div class="service-card fade-in-section">
-                <div class="service-icon">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                </div>
-                <h3 data-lang-ru="Интеграции" data-lang-en="Integrations" data-lang-de="Integrationen" data-lang-uk="Інтеграції">Интеграции</h3>
-                <p data-lang-ru="Подключение платежных систем, API сторонних сервисов, автоматизация процессов" data-lang-en="Payment system integration, third-party API integration, process automation" data-lang-de="Zahlungssystemintegration, Integration von Drittanbieter-APIs, Prozessautomatisierung" data-lang-uk="Підключення платіжних систем, API сторонніх сервісів, автоматизація процесів">Подключение платежных систем, API сторонних сервисов, автоматизация процессов</p>
-            </div>
-        </div>
-    </section>
+    <!--@contact-->
+    <!--@footer-->
 
     <script>
         // Генерация звёзд: 135 статичных на канвасе + 15 мерцающих
@@ -1448,70 +1300,16 @@
             kick();
         });
 
-        // Переключение языков
-        const langBtns = document.querySelectorAll('.lang-btn');
-        const langElements = document.querySelectorAll('[data-lang-ru]');
-
-        langBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const lang = btn.dataset.lang;
-
-                // Обновляем активную кнопку
-                langBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                // Обновляем тексты
-                langElements.forEach(el => {
-                    const text = el.dataset[`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`];
-                    if (text) {
-                        el.innerHTML = text;
-                    }
-                });
-
-                // Сохраняем выбор в localStorage
-                localStorage.setItem('lang', lang);
+        // Подсветка текущего раздела в шапке
+        const navLinks = document.querySelectorAll('.nav-link[href*="#"]');
+        const spySections = document.querySelectorAll('#home, #work, #services, #about, #contact');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((link) => link.classList.toggle('active', link.hash === '#' + entry.target.id));
             });
-        });
-
-        // Загружаем сохранённый язык
-        const savedLang = localStorage.getItem('lang') || 'ru';
-        const savedBtn = document.querySelector(`[data-lang="${savedLang}"]`);
-        if (savedBtn) {
-            savedBtn.click();
-        }
-
-        // Активная навигация при скролле
-        const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('section.section');
-
-        function updateActiveNav() {
-            const scrollPos = window.scrollY + window.innerHeight / 3;
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-
-                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === '#' + sectionId) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }
-
-        let navTicking = false;
-        window.addEventListener('scroll', () => {
-            if (navTicking) return;
-            navTicking = true;
-            requestAnimationFrame(() => {
-                updateActiveNav();
-                navTicking = false;
-            });
-        }, { passive: true });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        spySections.forEach((section) => spy.observe(section));
 
         // Плавный скролл к секциям — обычный нативный (html { scroll-behavior: smooth })
 
@@ -1537,46 +1335,28 @@
         });
 
         // === Анимация счётчиков ===
-        const counters = document.querySelectorAll('[data-count]');
-        let aboutStatsAnimated = false;
-
+        // Готовые числа уже стоят в HTML; скрипт только проигрывает отсчёт, когда они появляются на экране.
         function animateCounter(el) {
-            const target = parseInt(el.dataset.count);
-            const duration = 2000;
-            const step = target / (duration / 16);
-            let current = 0;
-
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                    el.textContent = target + (target === 100 ? '%' : target === 2 ? '+' : '+');
-                    clearInterval(timer);
-                } else {
-                    el.textContent = Math.floor(current) + (target === 100 ? '%' : '');
-                }
-            }, 16);
+            const target = Number(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const step = (now) => {
+                const t = Math.min((now - start) / 1200, 1);
+                el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + (t === 1 ? suffix : '');
+                if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
         }
 
-        // Анимация счётчиков в бейджах (герой секция) — сразу при загрузке
-        const badgeCounters = document.querySelectorAll('.floating-badge [data-count]');
-        setTimeout(() => {
-            badgeCounters.forEach(counter => animateCounter(counter));
-        }, 1000);
-
-        // Анимация счётчиков в секции "Обо мне" — при скролле
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !aboutStatsAnimated) {
-                    aboutStatsAnimated = true;
-                    const aboutCounters = document.querySelectorAll('.about-stats [data-count]');
-                    aboutCounters.forEach(counter => animateCounter(counter));
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const statsSection = document.querySelector('.about-stats');
-        if (statsSection) {
-            statsObserver.observe(statsSection);
+        if (motionOk) {
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    counterObserver.unobserve(entry.target);
+                    animateCounter(entry.target);
+                });
+            }, { threshold: 0.6 });
+            document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
         }
 
         // === Магнитные кнопки ===
@@ -1596,12 +1376,6 @@
                     btn.style.transform = 'translate(0, 0)';
                 });
             });
-        }
-
-        // === Эффект печатной машинки ===
-        const typewriterText = document.querySelector('.typewriter-text');
-        if (typewriterText && window.innerWidth > 768) {
-            typewriterText.classList.add('typewriter');
         }
     </script>
     <script>

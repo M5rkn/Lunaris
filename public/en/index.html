@@ -65,7 +65,7 @@
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Inter', sans-serif;
         }
 
         /* Главная секция - новый дизайн */
@@ -111,9 +111,10 @@
         }
 
         .hero-title {
-            font-size: 4.5rem;
-            font-weight: 800;
-            line-height: 1.1;
+            font-size: clamp(2.5rem, 5vw, 4.25rem);
+            font-weight: 700;
+            line-height: 1.06;
+            text-wrap: balance;
             margin-bottom: 20px;
             letter-spacing: -0.03em;
         }
@@ -124,8 +125,8 @@
 
         .hero-description {
             font-size: 1.15rem;
-            color: rgba(var(--text-rgb), 0.5);
-            line-height: 1.8;
+            color: rgba(var(--text-rgb), 0.72);
+            line-height: 1.7;
             margin-bottom: 40px;
         }
 
@@ -133,42 +134,6 @@
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 16px 32px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Inter', sans-serif;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--on-accent);
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-deep);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--line-strong);
-        }
-
-        .btn-secondary:hover {
-            background: var(--surface);
-            border-color: var(--line-strong);
         }
 
         .hero-visual {
@@ -283,21 +248,6 @@
             margin-top: 40px;
         }
 
-        .hero-email {
-            margin-top: 16px;
-            font-size: 0.95rem;
-        }
-
-        .hero-email a {
-            color: rgba(var(--text-rgb), 0.6);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .hero-email a:hover {
-            color: var(--accent);
-        }
-
         .social-link {
             width: 48px;
             height: 48px;
@@ -335,69 +285,9 @@
             mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
         }
 
-        /* Навигация */
-        .nav-menu {
-            position: fixed;
-            top: 24px;
-            left: 24px;
-            z-index: 1000;
-            display: flex;
-            gap: 12px;
-        }
+        
 
-        .nav-link {
-            padding: 10px 18px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 10px;
-            color: rgba(var(--text-rgb), 0.7);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            background: rgba(var(--accent-rgb), 0.2);
-            border-color: rgba(var(--accent-rgb), 0.5);
-            color: var(--text);
-        }
-
-        /* Переключатель языков */
-        .lang-switcher {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 1000;
-            display: flex;
-            gap: 6px;
-        }
-
-        .lang-btn {
-            padding: 8px 14px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 8px;
-            color: rgba(var(--text-rgb), 0.5);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn:hover {
-            background: rgba(var(--text-rgb), 0.1);
-            color: rgba(var(--text-rgb), 0.8);
-        }
-
-        .lang-btn.active {
-            background: var(--accent);
-            border-color: transparent;
-            color: var(--on-accent);
-        }
+        
 
         /* Кастомный курсор: двигается только через transform (без layout), цикл анимации работает лишь пока мышь движется */
         .cursor {
@@ -575,7 +465,7 @@
         }
 
         .about-text p {
-            color: rgba(var(--text-rgb), 0.6);
+            color: rgba(var(--text-rgb), 0.72);
             font-size: 1.1rem;
             line-height: 1.9;
             margin-bottom: 24px;
@@ -697,10 +587,6 @@
             border-radius: 16px;
             overflow: hidden;
         }
-
-        .service-card:last-child {
-            grid-column: span 2;
-        }
         .service-card {
             background: #100e0c;
             padding: 40px 32px;
@@ -756,8 +642,8 @@
         }
 
         .service-card p {
-            color: rgba(var(--text-rgb), 0.5);
-            font-size: 0.925rem;
+            color: rgba(var(--text-rgb), 0.68);
+            font-size: 1rem;
             line-height: 1.7;
         }
 
@@ -809,13 +695,7 @@
         }
 
         @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-            }
 
-            .hero-title {
-                font-size: 2.5rem;
-            }
 
             .hero-description {
                 font-size: 1rem;
@@ -866,24 +746,9 @@
             .services-grid {
                 grid-template-columns: 1fr;
             }
-            .service-card:last-child {
-                grid-column: auto;
-            }
 
             .section-title {
                 font-size: 2rem;
-            }
-
-            .lang-switcher {
-                top: auto;
-                bottom: 20px;
-                right: 50%;
-                transform: translateX(50%);
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(10px);
-                padding: 8px 12px;
-                border-radius: 20px;
-                border: 1px solid rgba(var(--text-rgb), 0.1);
             }
         }
 
@@ -897,9 +762,6 @@
                 font-size: 0.75rem;
             }
 
-            .hero-title {
-                font-size: 2rem;
-            }
 
             .hero-description {
                 font-size: 0.95rem;
@@ -909,13 +771,6 @@
             .hero-buttons {
                 flex-direction: column;
                 width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 14px 24px;
-                font-size: 0.95rem;
             }
 
             .hero-social {
@@ -975,28 +830,17 @@
             }
         }
 
-        /* Анимация появления */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
+        
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
 
         /* Плавное появление при скролле */
-        .fade-in-section {
+        .js .fade-in-section {
             opacity: 0;
-            transform: translateY(60px);
+            transform: translateY(24px);
             transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .fade-in-section.visible {
+        .js .fade-in-section.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -1011,100 +855,139 @@
             50% { transform: scale(1.1); opacity: 0.8; }
         }
 
-        /* Эффект печатной машинки */
-        .typewriter-text {
-            display: inline;
-        }
-
-        @media (max-width: 768px) {
-            .typewriter-text {
-                border-right: none !important;
-                animation: none !important;
-                white-space: normal !important;
-            }
-        }
-
-        .typewriter {
-            overflow: hidden;
-            border-right: 3px solid var(--accent);
-            white-space: nowrap;
-            animation: typing 3.5s steps(30) forwards, blink 0.75s step-end infinite;
-        }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
+        
 
         /* Магнитные кнопки */
         .magnetic-btn {
             transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        /* Dark ink on gold surfaces */
-        .project-card:hover .project-icon svg,
-        .scroll-to-top svg { stroke: var(--on-accent); }
-    
-        a.lang-btn {
-            display: inline-block;
-            text-decoration: none;
+        /* Главная: доработки */
+        .hero-title { color: var(--text); }
+        .hero-hello {
+            margin-bottom: 14px;
+            color: var(--accent-soft);
+            font-size: 1.15rem;
+            font-weight: 500;
         }
-</style>
-<meta content="Lunaris — websites that bring clients to your business" property="og:image:alt"><meta content="ru_RU" property="og:locale:alternate"><meta content="de_DE" property="og:locale:alternate"><meta content="uk_UA" property="og:locale:alternate"><link href="https://lunaris-xi.vercel.app/en/" rel="canonical"><link href="https://lunaris-xi.vercel.app/ru/" hreflang="ru" rel="alternate"><link href="https://lunaris-xi.vercel.app/en/" hreflang="en" rel="alternate"><link href="https://lunaris-xi.vercel.app/de/" hreflang="de" rel="alternate"><link href="https://lunaris-xi.vercel.app/uk/" hreflang="uk" rel="alternate"><link href="https://lunaris-xi.vercel.app/" hreflang="x-default" rel="alternate"></head>
+        #home { max-width: 1280px; margin: 0 auto; padding-left: 40px; padding-right: 40px; grid-template-columns: 1.15fr 1fr; }
+        .hero-content { max-width: 640px; }
+        .section { min-height: 0; padding: 120px 40px; }
+        #work, #services, #about { align-items: stretch; }
+        #work > .section-title, #services > .section-title, #about > .section-title {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            text-align: left;
+            letter-spacing: -0.01em;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            color: var(--text);
+            text-wrap: balance;
+        }
+        #work .work-more { align-self: center; }
+        .services-grid, .about-content { max-width: 1200px; width: 100%; margin: 0 auto; }
+        .about-content { align-items: start; gap: 80px; }
+        .stat-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: rgba(var(--text-rgb), 0.65); }
+        .stat-number { font-weight: 700; }
+        .skill-category h4 { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+        .skill-tag { font-size: 0.85rem; }
+
+        @media (max-width: 1000px) {
+            .about-content { grid-template-columns: 1fr; gap: 48px; }
+        }
+        @media (max-width: 900px) {
+            #home { min-height: 0; padding: 120px 40px 60px; grid-template-columns: 1fr; }
+            .hero-content { max-width: none; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 80px 20px; }
+            #home { padding: 104px 20px 48px; }
+            .hero-buttons .btn { width: 100%; }
+            .about-content { padding: 0; }
+            .services-grid { gap: 1px; }
+            .service-card { padding: 28px 22px; }
+            .service-icon { margin-bottom: 18px; }
+        }
+    </style>
+<link href="/site.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<meta content="Lunaris — websites that bring clients to your business" property="og:image:alt"><meta content="ru_RU" property="og:locale:alternate"><meta content="de_DE" property="og:locale:alternate"><meta content="uk_UA" property="og:locale:alternate"><link href="https://lunaris-xi.vercel.app/en/" rel="canonical"><link href="https://lunaris-xi.vercel.app/ru/" hreflang="ru" rel="alternate"><link href="https://lunaris-xi.vercel.app/en/" hreflang="en" rel="alternate"><link href="https://lunaris-xi.vercel.app/de/" hreflang="de" rel="alternate"><link href="https://lunaris-xi.vercel.app/uk/" hreflang="uk" rel="alternate"><link href="https://lunaris-xi.vercel.app/" hreflang="x-default" rel="alternate"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Lunaris", "url": "https://lunaris-xi.vercel.app/en/", "description": "Lunaris — web developer. Custom websites for businesses, from landing pages to full web applications. Fast, responsive and built with care.", "image": "https://lunaris-xi.vercel.app/og-image.jpg", "email": "fun.lunaris@gmail.com", "sameAs": ["https://github.com/M5rkn", "https://t.me/Marklill"], "knowsLanguage": ["ru", "en", "de", "uk"]}</script>
+</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 11.2 2.9a7.2 7.2 0 0 0 9.3 11.7z"/></svg>Lunaris</a>
+            <nav class="site-nav" id="siteNav" aria-label="Menu">
+                <ul><li><a class="nav-link" href="/en/#work">Work</a></li><li><a class="nav-link" href="/en/#services">Services</a></li><li><a class="nav-link" href="/en/#about">About</a></li><li><a class="nav-link" href="/en/#contact">Contact</a></li></ul>
+                <div class="lang-list" role="group" aria-label="Language"><a class="lang-btn" href="/ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a><a class="lang-btn active" href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a class="lang-btn" href="/de/" hreflang="de" lang="de" data-lang="de">DE</a><a class="lang-btn" href="/uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a></div>
+            </nav>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav" aria-label="Menu" data-open="Menu" data-close="Close menu"><span></span><span></span></button>
+        </div>
+    </div>
+    <script>
+        // Шапка: фон при прокрутке, мобильное меню, запоминание языка (адрес страницы /ru/ /en/ /de/ /uk/)
+        (function () {
+            const header = document.querySelector('.site-header');
+            const button = header.querySelector('.menu-btn');
+            const setOpen = (open) => {
+                header.classList.toggle('is-open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+                button.setAttribute('aria-expanded', String(open));
+                button.setAttribute('aria-label', open ? button.dataset.close : button.dataset.open);
+            };
+            button.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+            header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); button.focus(); }
+            });
+            window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
+
+            const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            try { localStorage.setItem('lang', document.documentElement.lang); } catch (e) {}
+            header.querySelectorAll('.lang-btn').forEach((link) => link.addEventListener('click', () => {
+                document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
+            }));
+        })();
+    </script>
 <!-- Фоновые эффекты -->
 <div class="grid-bg"></div>
 <div class="stars" id="stars"></div>
 <div class="particles" id="particles"></div>
-<!-- Переключатель языков -->
-<div class="lang-switcher"><a class="lang-btn" data-lang="ru" href="/ru/" hreflang="ru" lang="ru">RU</a>
-        <a aria-current="page" class="lang-btn active" data-lang="en" href="/en/" hreflang="en" lang="en">EN</a>
-        <a class="lang-btn" data-lang="de" href="/de/" hreflang="de" lang="de">DE</a>
-        <a class="lang-btn" data-lang="uk" href="/uk/" hreflang="uk" lang="uk">UK</a>
-        </div>
-<!-- Навигация -->
-<div class="nav-menu">
-<a class="nav-link active" href="#home">Home</a>
-<a class="nav-link" href="#about">About</a>
-<a class="nav-link" href="#services">Services</a>
-<a class="nav-link" href="/en/projects/">Projects</a>
-</div>
 <!-- Кастомный курсор -->
-<div class="cursor">
+<div aria-hidden="true" class="cursor">
 <div class="cursor-dot"></div>
 <div class="cursor-circle"></div>
 </div>
-<!-- Главная секция -->
+<main id="main">
+<!-- Первый экран -->
 <section id="home">
 <div class="hero-content">
 <div class="hero-label">
-<span>Available for work</span>
+<span>Taking on new projects</span>
 </div>
-<h1 class="hero-title"><span class="typewriter-text">Hi, I'm <span>Lunaris</span></span></h1>
-<p class="hero-description fade-in-section">I build websites for businesses — from landing pages to full web applications. Fast, responsive and thought through to the last detail.</p>
-<div class="hero-buttons fade-in-section">
-<a class="btn btn-primary magnetic-btn" href="https://t.me/Marklill">
-<span>Contact Me</span>
-<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-</a>
-<a class="btn btn-secondary magnetic-btn" href="/en/projects/">My Projects</a>
+<p class="hero-hello">Hi, I’m Lunaris</p>
+<h1 class="hero-title">Websites that bring <span>clients</span> to your business</h1>
+<p class="hero-description">From a landing page to a full web application. Custom design, fast loading, easy to use on a phone.</p>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="#contact">Discuss your project</a>
+<a class="btn btn-secondary" href="#work">See my work</a>
 </div>
 <div class="hero-social fade-in-section">
-<a class="social-link magnetic-btn" href="https://t.me/Marklill" title="Telegram">
-<svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"></path></svg>
+<a aria-label="Telegram" class="social-link magnetic-btn" href="https://t.me/Marklill" title="Telegram">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"></path></svg>
 </a>
-<a class="social-link magnetic-btn" href="https://github.com/M5rkn" title="GitHub">
-<svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+<a aria-label="GitHub" class="social-link magnetic-btn" href="https://github.com/M5rkn" title="GitHub">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
 </a>
-<a class="social-link magnetic-btn" href="mailto:fun.lunaris@gmail.com" title="Email">
-<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
+<a aria-label="Email" class="social-link magnetic-btn" href="mailto:fun.lunaris@gmail.com" title="Email">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
 </a>
 </div>
-<p class="hero-email fade-in-section"><a href="mailto:fun.lunaris@gmail.com">fun.lunaris@gmail.com</a></p>
 </div>
 <div class="hero-visual">
 <div class="hero-avatar-wrapper">
@@ -1166,7 +1049,7 @@
 </div>
 <div class="badge-text">
 <span>Projects</span>
-<span data-count="6">0</span>
+<span data-count="6">6</span>
 </div>
 </div>
 <div class="floating-badge badge-2">
@@ -1175,39 +1058,134 @@
 </div>
 <div class="badge-text">
 <span>Clients</span>
-<span data-count="20">0</span>
+<span data-count="20" data-suffix="+">20+</span>
 </div>
 </div>
 </div>
 </div>
 </section>
-<!-- Секция Обо мне -->
-<section class="section fade-in-section" id="about">
-<h2 class="section-title">About Me</h2>
+<!-- Работы -->
+<section class="section" id="work">
+<h2 class="section-title">Websites you can open and try</h2>
+<div class="work-grid">
+            <article class="work-card fade-in-section">
+                <a class="work-shot" href="https://noctis-detailing.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/noctis-1200.webp" srcset="/img/noctis-640.webp 640w, /img/noctis-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <p class="work-type">Auto detailing</p>
+                <h3>Noctis Auto Atelier</h3>
+                <p class="work-text">Premium auto detailing studio website: services with pricing, before/after slider, filterable gallery and appointment form.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://noctis-detailing.vercel.app/" target="_blank" rel="noopener" aria-label="Open website: Noctis Auto Atelier">Open website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card fade-in-section">
+                <a class="work-shot" href="https://elora-beauty-studio-eta.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/elora-1200.webp" srcset="/img/elora-640.webp 640w, /img/elora-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <p class="work-type">Beauty salon</p>
+                <h3>ÉLORA Beauty Studio</h3>
+                <p class="work-text">Beauty studio website: services and prices, specialists, filterable before/after slider, gallery and 4-step booking.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://elora-beauty-studio-eta.vercel.app/" target="_blank" rel="noopener" aria-label="Open website: ÉLORA Beauty Studio">Open website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card fade-in-section">
+                <a class="work-shot" href="https://maison-etoile-nine.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/maison-etoile-1200.webp" srcset="/img/maison-etoile-640.webp 640w, /img/maison-etoile-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <p class="work-type">Restaurant</p>
+                <h3>MAISON ÉTOILE</h3>
+                <p class="work-text">Fine dining restaurant website: filterable menu with dish details, full-screen gallery and a table reservation form.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://maison-etoile-nine.vercel.app/" target="_blank" rel="noopener" aria-label="Open website: MAISON ÉTOILE">Open website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, TypeScript, Motion</span>
+                </div>
+            </article>
+            <article class="work-card fade-in-section">
+                <a class="work-shot" href="https://vanta-fitness-club.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/vanta-1200.webp" srcset="/img/vanta-640.webp 640w, /img/vanta-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <p class="work-type">Fitness club</p>
+                <h3>VANTA Fitness Club</h3>
+                <p class="work-text">Fitness club website: programs, coaches, memberships with a monthly/annual toggle, filterable schedule and free trial booking.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://vanta-fitness-club.vercel.app/" target="_blank" rel="noopener" aria-label="Open website: VANTA Fitness Club">Open website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+        </div>
+<a class="btn btn-secondary work-more" href="/en/projects/">All projects (6)</a>
+</section>
+<!-- Услуги -->
+<section class="section" id="services">
+<h2 class="section-title">What I can build for you</h2>
+<div class="services-grid">
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg></div>
+<h3>Business website</h3>
+<p>Services, prices, photos of your work, reviews and contacts. Visitors see in a minute what you do and how to reach you.</p>
+</div>
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg></div>
+<h3>Landing page</h3>
+<p>One page for one service, offer or ad campaign. Everything on it leads to an enquiry or a call.</p>
+</div>
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M6 7h12l1.5 13.5h-15z"></path><path d="M9 10V6a3 3 0 016 0v4"></path></svg></div>
+<h3>Online store</h3>
+<p>Catalogue with filters, product pages, cart and payment integration.</p>
+</div>
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"></path></svg></div>
+<h3>Online booking and integrations</h3>
+<p>Clients pick a service and time themselves. Requests arrive where it suits you: email, messenger or CRM.</p>
+</div>
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg></div>
+<h3>Web application</h3>
+<p>Customer accounts, dashboards and internal tools: interface, server side and database.</p>
+</div>
+<div class="service-card fade-in-section">
+<div class="service-icon"><svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+<h3>Redesign and speed-up</h3>
+<p>Already have a site? I check what gets in your clients’ way, refresh the design and make it load faster.</p>
+</div>
+</div>
+</section>
+<!-- Обо мне -->
+<section class="section" id="about">
+<h2 class="section-title">About me</h2>
 <div class="about-content">
 <div class="about-text">
 <div class="about-highlight fade-in-section">
 <p>I'm a full-stack developer: I take a project from idea and design to launch — frontend, backend, forms, integrations and deployment. I work with Next.js, React and TypeScript.</p>
 </div>
-<p class="fade-in-section">I constantly learn new technologies and improve my skills. I believe that clean code and attention to detail are the foundation of any successful project.</p>
+<p class="fade-in-section">You talk directly to the person who writes the code, with no managers in between. We discuss the task first, then I show you the design, and I build the site only once you are happy with it.</p>
 </div>
 <div>
 <div class="about-stats">
 <div class="stat-item fade-in-section">
-<span class="stat-number" data-count="2">0</span>
-<span class="stat-label">Years Experience</span>
+<span class="stat-number" data-count="2" data-suffix="+">2+</span>
+<span class="stat-label">years of experience</span>
 </div>
 <div class="stat-item fade-in-section">
-<span class="stat-number" data-count="6">0</span>
-<span class="stat-label">Projects</span>
+<span class="stat-number" data-count="6" data-suffix="">6</span>
+<span class="stat-label">websites in the portfolio</span>
 </div>
 <div class="stat-item fade-in-section">
-<span class="stat-number" data-count="20">0</span>
-<span class="stat-label">Clients</span>
+<span class="stat-number" data-count="20" data-suffix="+">20+</span>
+<span class="stat-label">clients</span>
 </div>
 <div class="stat-item fade-in-section">
-<span class="stat-number" data-count="100">0</span>
-<span class="stat-label">Success</span>
+<span class="stat-number">3–4</span>
+<span class="stat-label">days for a typical website</span>
 </div>
 </div>
 <div class="skills-container">
@@ -1232,49 +1210,46 @@
 </div>
 </div>
 </div>
-
 </section>
-<!-- Секция Услуги -->
-<section class="section fade-in-section" id="services">
-<h2 class="section-title">Services</h2>
-<div class="services-grid">
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-</div>
-<h3>Web Applications</h3>
-<p>Development of modern single-page applications and multi-page websites with responsive design</p>
-</div>
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
-</div>
-<h3>Backend API</h3>
-<p>Development of server-side applications, REST API, database management</p>
-</div>
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg>
-</div>
-<h3>Landing Pages</h3>
-<p>Creating high-converting single-page landing websites</p>
-</div>
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
-</div>
-<h3>Audit &amp; Consulting</h3>
-<p>Review of existing projects, performance optimization, improvement recommendations</p>
-</div>
-<div class="service-card fade-in-section">
-<div class="service-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
-</div>
-<h3>Integrations</h3>
-<p>Payment system integration, third-party API integration, process automation</p>
-</div>
-</div>
-</section>
+</main>
+<section class="contact" id="contact">
+        <div>
+            <h2>Let&#x27;s talk about your website</h2>
+            <p class="contact-text">Tell me what your business does and what the site should do for you. I&#x27;ll reply with questions, a timeline and a price.</p>
+        </div>
+        <div>
+            <a class="contact-mail" href="mailto:fun.lunaris@gmail.com?subject=Website%20for%20my%20business">fun.lunaris@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="fun.lunaris@gmail.com" data-done="Copied" aria-live="polite">Copy address</button>
+            <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:fun.lunaris@gmail.com?subject=Website%20for%20my%20business">Send an email</a>
+                <a class="btn btn-secondary" href="https://t.me/Marklill" target="_blank" rel="noopener">Message on Telegram</a>
+            </div>
+        </div>
+    </section>
+    <script>
+        // Кнопка «скопировать адрес»
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            const label = btn.textContent;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    btn.textContent = btn.dataset.done;
+                    setTimeout(() => { btn.textContent = label; }, 2000);
+                } catch (e) {
+                    window.getSelection().selectAllChildren(document.querySelector('.contact-mail'));
+                }
+            });
+        });
+    </script>
+<footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 Lunaris. All rights reserved</p>
+            <a href="/en/projects/">Work</a>
+            <a href="https://t.me/Marklill" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://github.com/M5rkn" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:fun.lunaris@gmail.com">Email</a>
+        </div>
+    </footer>
 <script>
         // Генерация звёзд: 135 статичных на канвасе + 15 мерцающих
         (function () {
@@ -1437,50 +1412,16 @@
             kick();
         });
 
-        // Язык задаётся адресом страницы (/ru/ /en/ /de/ /uk/).
-        // Запоминаем выбор, чтобы при следующем заходе на корень сайта открылся тот же язык.
-        (function () {
-            const pageLang = document.documentElement.lang;
-            try { localStorage.setItem('lang', pageLang); } catch (e) {}
-            document.querySelectorAll('.lang-btn').forEach((link) => {
-                link.addEventListener('click', () => {
-                    document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
-                });
+        // Подсветка текущего раздела в шапке
+        const navLinks = document.querySelectorAll('.nav-link[href*="#"]');
+        const spySections = document.querySelectorAll('#home, #work, #services, #about, #contact');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((link) => link.classList.toggle('active', link.hash === '#' + entry.target.id));
             });
-        })();
-
-        // Активная навигация при скролле
-        const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('section.section');
-
-        function updateActiveNav() {
-            const scrollPos = window.scrollY + window.innerHeight / 3;
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-
-                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === '#' + sectionId) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }
-
-        let navTicking = false;
-        window.addEventListener('scroll', () => {
-            if (navTicking) return;
-            navTicking = true;
-            requestAnimationFrame(() => {
-                updateActiveNav();
-                navTicking = false;
-            });
-        }, { passive: true });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        spySections.forEach((section) => spy.observe(section));
 
         // Плавный скролл к секциям — обычный нативный (html { scroll-behavior: smooth })
 
@@ -1506,46 +1447,28 @@
         });
 
         // === Анимация счётчиков ===
-        const counters = document.querySelectorAll('[data-count]');
-        let aboutStatsAnimated = false;
-
+        // Готовые числа уже стоят в HTML; скрипт только проигрывает отсчёт, когда они появляются на экране.
         function animateCounter(el) {
-            const target = parseInt(el.dataset.count);
-            const duration = 2000;
-            const step = target / (duration / 16);
-            let current = 0;
-
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                    el.textContent = target + (target === 100 ? '%' : target === 2 ? '+' : '+');
-                    clearInterval(timer);
-                } else {
-                    el.textContent = Math.floor(current) + (target === 100 ? '%' : '');
-                }
-            }, 16);
+            const target = Number(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const step = (now) => {
+                const t = Math.min((now - start) / 1200, 1);
+                el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + (t === 1 ? suffix : '');
+                if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
         }
 
-        // Анимация счётчиков в бейджах (герой секция) — сразу при загрузке
-        const badgeCounters = document.querySelectorAll('.floating-badge [data-count]');
-        setTimeout(() => {
-            badgeCounters.forEach(counter => animateCounter(counter));
-        }, 1000);
-
-        // Анимация счётчиков в секции "Обо мне" — при скролле
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !aboutStatsAnimated) {
-                    aboutStatsAnimated = true;
-                    const aboutCounters = document.querySelectorAll('.about-stats [data-count]');
-                    aboutCounters.forEach(counter => animateCounter(counter));
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const statsSection = document.querySelector('.about-stats');
-        if (statsSection) {
-            statsObserver.observe(statsSection);
+        if (motionOk) {
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    counterObserver.unobserve(entry.target);
+                    animateCounter(entry.target);
+                });
+            }, { threshold: 0.6 });
+            document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
         }
 
         // === Магнитные кнопки ===
@@ -1565,12 +1488,6 @@
                     btn.style.transform = 'translate(0, 0)';
                 });
             });
-        }
-
-        // === Эффект печатной машинки ===
-        const typewriterText = document.querySelector('.typewriter-text');
-        if (typewriterText && window.innerWidth > 768) {
-            typewriterText.classList.add('typewriter');
         }
     </script>
 <script>

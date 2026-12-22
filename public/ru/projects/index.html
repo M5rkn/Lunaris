@@ -72,13 +72,13 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #100e0c;
+            background: var(--bg);
             min-height: 100vh;
             color: var(--text);
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Inter', sans-serif;
         }
 
         /* Кастомный курсор: двигается только через transform (без layout), цикл анимации работает лишь пока мышь движется */
@@ -140,69 +140,6 @@
 
         html.has-mouse body {
             cursor: none;
-        }
-
-        /* На компьютере кнопку «Назад» не должен перекрывать переключатель языков (он закреплён справа сверху) */
-        @media (min-width: 769px) {
-            .nav-back {
-                margin-right: 232px;
-            }
-        }
-
-        /* Переключатель языков */
-        .lang-switcher {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 1000;
-            display: flex;
-            gap: 6px;
-        }
-
-        .lang-btn {
-            padding: 8px 14px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 8px;
-            color: rgba(var(--text-rgb), 0.5);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn:hover {
-            background: rgba(var(--text-rgb), 0.1);
-            color: rgba(var(--text-rgb), 0.8);
-        }
-
-        .lang-btn.active {
-            background: var(--accent);
-            border-color: transparent;
-            color: var(--on-accent);
-        }
-
-        /* Футер */
-        .footer {
-            margin-top: 40px;
-            text-align: center;
-        }
-
-        .footer-tagline {
-            color: rgba(var(--text-rgb), 0.4);
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-
-        .footer-copyright {
-            color: rgba(var(--text-rgb), 0.3);
-            font-size: 0.75rem;
-            font-weight: 400;
-            letter-spacing: 1px;
-            line-height: 1.8;
         }
 
         /* Горизонтальная секция с шагами */
@@ -338,136 +275,7 @@
             box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5);
         }
 
-        /* Футер */
-        .footer-section {
-            position: relative;
-            z-index: 10;
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 80px 40px 40px;
-            background: #0f0d0b;
-        }
-
-        .footer-big-text {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 60px;
-        }
-
-        .big-text-item {
-            font-size: 12vw;
-            font-weight: 900;
-            letter-spacing: -8px;
-            color: rgba(var(--text-rgb), 0.03);
-            cursor: default;
-            transition: color 0.3s ease;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .big-text-item:hover {
-            color: rgba(var(--accent-rgb), 0.15);
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 16px;
-        }
-
-        .social-link-footer {
-            width: 56px;
-            height: 56px;
-            background: rgba(var(--text-rgb), 0.03);
-            border: 1px solid rgba(var(--text-rgb), 0.08);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(var(--text-rgb), 0.5);
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-link-footer:hover {
-            background: rgba(var(--accent-rgb), 0.15);
-            border-color: rgba(var(--accent-rgb), 0.4);
-            color: var(--text);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.2);
-        }
-
-        .footer-copyright {
-            text-align: right;
-        }
-
-        .footer-copyright .footer-email {
-            letter-spacing: 0.5px;
-        }
-        .footer-copyright .footer-email a {
-            color: rgba(var(--text-rgb), 0.7);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .footer-copyright .footer-email a:hover {
-            color: var(--accent);
-        }
-        .footer-copyright p {
-            color: rgba(var(--text-rgb), 0.3);
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            line-height: 1.8;
-        }
-
-        .footer-copyright p:first-child {
-            color: rgba(var(--text-rgb), 0.5);
-            font-size: 0.9rem;
-        }
-
-        /* Адаптивность для футера */
         @media (max-width: 768px) {
-            .footer-content {
-                flex-direction: column;
-                align-items: center;
-                gap: 30px;
-            }
-
-            .footer-social {
-                order: 2;
-            }
-
-            .footer-copyright {
-                order: 1;
-                text-align: center;
-            }
-
-            .big-text-item {
-                font-size: 18vw;
-                letter-spacing: -4px;
-            }
-        }
-
-        /* Адаптивность для проектов */
-        @media (max-width: 1200px) {
-            .projects {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .projects {
-                grid-template-columns: 1fr;
-                padding: 40px 4vw 80px;
-            }
 
             .step-item {
                 flex-direction: column;
@@ -611,57 +419,6 @@
             pointer-events: none;
         }
 
-        /* Навигация */
-        .nav {
-            position: relative;
-            z-index: 10;
-            padding: 24px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent-soft);
-            text-decoration: none;
-            letter-spacing: 2px;
-        }
-
-        .nav-back {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 24px;
-            background: rgba(var(--text-rgb), 0.05);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 12px;
-            color: rgba(var(--text-rgb), 0.7);
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .nav-back:hover {
-            background: rgba(var(--accent-rgb), 0.2);
-            border-color: rgba(var(--accent-rgb), 0.4);
-            color: var(--text);
-        }
-
-        .nav-back svg {
-            width: 20px;
-            height: 20px;
-            transition: transform 0.3s ease;
-        }
-
-        .nav-back:hover svg {
-            transform: translateX(-5px);
-        }
-
         /* Заголовок */
         .header {
             position: relative;
@@ -684,312 +441,29 @@
             font-weight: 300;
         }
 
-        /* Фильтры */
-        .filters {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 32px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 14px 28px;
-            background: rgba(var(--text-rgb), 0.03);
-            border: 1px solid rgba(var(--text-rgb), 0.1);
-            border-radius: 30px;
-            color: rgba(var(--text-rgb), 0.6);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .filter-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(var(--accent-rgb), 0.1);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .filter-btn:hover {
-            border-color: rgba(var(--accent-rgb), 0.5);
-            color: var(--text);
-        }
-
-        .filter-btn:hover::before {
-            opacity: 1;
-        }
-
-        .filter-btn.active {
-            background: var(--accent);
-            border-color: transparent;
-            color: var(--on-accent);
-            box-shadow:
-                0 4px 20px rgba(var(--accent-rgb), 0.4),
-                0 0 40px rgba(var(--accent-rgb), 0.2);
-        }
-
-        .filter-btn.active::before {
-            opacity: 1;
-        }
-
-        /* Анимация фильтрации */
-        .project-card.hidden {
-            display: none;
-        }
-
-        .project-card.fade-in {
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Сетка проектов */
-        .projects {
-            position: relative;
-            z-index: 10;
-            margin: 0 auto;
-            max-width: 1440px;
-            padding: 40px 2vw 80px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px 32px;
-        }
-
-        @media (max-width: 1200px) {
-            .projects { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 768px) {
-            .projects { grid-template-columns: 1fr; }
-        }
-
-        .project-card {
-            padding: 40px 32px;
-            transition: all 0.3s ease;
-            animation: cardAppear 0.6s ease-out backwards;
-            border-bottom: 1px solid rgba(var(--text-rgb), 0.08);
-        }
-
-        .project-card:nth-child(1) { animation-delay: 0.1s; }
-        .project-card:nth-child(2) { animation-delay: 0.2s; }
-        .project-card:nth-child(3) { animation-delay: 0.3s; }
-        .project-card:nth-child(4) { animation-delay: 0.4s; }
-        .project-card:nth-child(5) { animation-delay: 0.5s; }
-        .project-card:nth-child(6) { animation-delay: 0.6s; }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-        }
-
         /* Анимация появления при скролле */
-        .fade-in-section {
+        .js .fade-in-section {
             opacity: 0;
-            transform: translateY(50px);
+            transform: translateY(24px);
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
-        .fade-in-section.visible {
+        .js .fade-in-section.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .project-icon {
-            width: 72px;
-            height: 72px;
-            background: rgba(var(--accent-rgb), 0.1);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover .project-icon {
-            background: var(--accent);
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.3);
-        }
-
-        .project-icon svg {
-            width: 36px;
-            height: 36px;
-        }
-
-        .project-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text);
-        }
-
-        .project-card p {
-            color: rgba(var(--text-rgb), 0.5);
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .project-section {
-            margin-bottom: 16px;
-        }
-
-        .project-section-title {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: rgba(var(--text-rgb), 0.4);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .project-section-text {
-            color: rgba(var(--text-rgb), 0.6);
-            font-size: 0.88rem;
-            line-height: 1.5;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-
-        .tag {
-            padding: 5px 12px;
-            background: rgba(var(--text-rgb), 0.04);
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: rgba(var(--text-rgb), 0.6);
-            border: 1px solid rgba(var(--text-rgb), 0.06);
-        }
-
-        .project-links {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .project-link.primary {
-            background: var(--accent);
-            color: var(--on-accent);
-            box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3);
-        }
-
-        .project-link.primary:hover {
-            box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.5);
-            transform: translateY(-2px);
-        }
-
-        .project-link.secondary {
-            background: rgba(var(--text-rgb), 0.05);
-            color: rgba(var(--text-rgb), 0.7);
-            border: 1px solid rgba(var(--text-rgb), 0.15);
-        }
-
-        .project-link.secondary:hover {
-            background: rgba(var(--text-rgb), 0.1);
-            border-color: rgba(var(--text-rgb), 0.3);
-            color: var(--text);
-            transform: translateY(-2px);
-        }
-
-        .project-link svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .project-link.secondary svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Адаптивность */
         @media (max-width: 768px) {
-            .nav {
-                padding: 20px;
-            }
 
             .header h1 {
                 font-size: 2rem;
             }
-
-            .projects {
-                grid-template-columns: 1fr;
-                padding: 20px 20px 60px;
-            }
         }
 
-        /* Адаптивность */
         @media (max-width: 768px) {
-            .lang-switcher {
-                top: auto;
-                bottom: 20px;
-                right: 50%;
-                transform: translateX(50%);
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(10px);
-                padding: 8px 12px;
-                border-radius: 20px;
-                border: 1px solid rgba(var(--text-rgb), 0.1);
-            }
-
-            .nav {
-                padding: 20px;
-            }
 
             .header h1 {
                 font-size: 2rem;
-            }
-
-            .projects {
-                grid-template-columns: 1fr;
-                padding: 20px 20px 60px;
             }
 
             .scroll-to-top {
@@ -1005,17 +479,69 @@
             }
         }
 
-        /* Dark ink on gold surfaces */
         .project-card:hover .project-icon svg,
         .scroll-to-top svg { stroke: var(--on-accent); }
-    
-        a.lang-btn {
-            display: inline-block;
-            text-decoration: none;
+
+        /* Страница проектов: доработки */
+        .header { max-width: 1280px; margin: 0 auto; padding: 150px 40px 56px; text-align: left; }
+        .header h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); letter-spacing: -0.02em; line-height: 1.05; color: var(--text); }
+        .header p { max-width: 56ch; font-size: 1.15rem; font-weight: 400; line-height: 1.6; color: rgba(var(--text-rgb), 0.72); }
+        .projects { padding: 0 40px 80px; }
+        .step-item { min-height: 0; }
+        .step-item-content h3 { letter-spacing: -0.02em; font-weight: 700; }
+        .step-item-content p { font-weight: 400; color: rgba(var(--text-rgb), 0.72); }
+        .scroll-to-top svg { stroke: var(--on-accent); }
+
+        @media (max-width: 768px) {
+            .header { padding: 104px 20px 40px; }
+            .projects { padding: 0 20px 40px; }
+            .step-item { padding: 40px 8vw 90px; }
         }
-</style>
-<meta content="Lunaris — websites that bring clients to your business" property="og:image:alt"><meta content="en_US" property="og:locale:alternate"><meta content="de_DE" property="og:locale:alternate"><meta content="uk_UA" property="og:locale:alternate"><link href="https://lunaris-xi.vercel.app/ru/projects/" rel="canonical"><link href="https://lunaris-xi.vercel.app/ru/projects/" hreflang="ru" rel="alternate"><link href="https://lunaris-xi.vercel.app/en/projects/" hreflang="en" rel="alternate"><link href="https://lunaris-xi.vercel.app/de/projects/" hreflang="de" rel="alternate"><link href="https://lunaris-xi.vercel.app/uk/projects/" hreflang="uk" rel="alternate"><link href="https://lunaris-xi.vercel.app/projects.html" hreflang="x-default" rel="alternate"></head>
+    </style>
+<link href="/site.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<meta content="Lunaris — websites that bring clients to your business" property="og:image:alt"><meta content="en_US" property="og:locale:alternate"><meta content="de_DE" property="og:locale:alternate"><meta content="uk_UA" property="og:locale:alternate"><link href="https://lunaris-xi.vercel.app/ru/projects/" rel="canonical"><link href="https://lunaris-xi.vercel.app/ru/projects/" hreflang="ru" rel="alternate"><link href="https://lunaris-xi.vercel.app/en/projects/" hreflang="en" rel="alternate"><link href="https://lunaris-xi.vercel.app/de/projects/" hreflang="de" rel="alternate"><link href="https://lunaris-xi.vercel.app/uk/projects/" hreflang="uk" rel="alternate"><link href="https://lunaris-xi.vercel.app/projects.html" hreflang="x-default" rel="alternate"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebSite", "name": "Noctis Auto Atelier", "url": "https://noctis-detailing.vercel.app/", "description": "Сайт студии премиального детейлинга: услуги с ценами, слайдер «до/после», галерея с фильтрами и форма записи."}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebSite", "name": "ÉLORA Beauty Studio", "url": "https://elora-beauty-studio-eta.vercel.app/", "description": "Сайт салона красоты: услуги и прайс, мастера, слайдер «до/после» с фильтрами, галерея и запись в 4 шага."}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebSite", "name": "MAISON ÉTOILE", "url": "https://maison-etoile-nine.vercel.app/", "description": "Сайт ресторана высокой кухни: меню с фильтрами и карточками блюд, полноэкранная галерея и форма бронирования столика."}}, {"@type": "ListItem", "position": 4, "item": {"@type": "WebSite", "name": "VANTA Fitness Club", "url": "https://vanta-fitness-club.vercel.app/", "description": "Сайт фитнес-клуба: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами и запись на пробную тренировку."}}, {"@type": "ListItem", "position": 5, "item": {"@type": "WebSite", "name": "ATELIER 09", "url": "https://atelier-09.vercel.app/", "description": "Интернет-магазин одежды: каталог с фильтрами и сортировкой, выбор цвета, поиск, избранное и корзина, коллекции."}}, {"@type": "ListItem", "position": 6, "item": {"@type": "WebSite", "name": "NEXUS — AI Analytics", "url": "https://nexus-landing-mark-182d.vercel.app/", "description": "Лендинг аналитической платформы: анимированная 3D-сеть частиц и форма раннего доступа с сохранением заявок в базе."}}]}</script>
+</head>
 <body>
+<a class="skip-link" href="#main">К содержанию</a>
+    <div class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="/ru/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 11.2 2.9a7.2 7.2 0 0 0 9.3 11.7z"/></svg>Lunaris</a>
+            <nav class="site-nav" id="siteNav" aria-label="Меню">
+                <ul><li><a class="nav-link active" href="/ru/projects/">Проекты</a></li><li><a class="nav-link" href="/ru/#services">Услуги</a></li><li><a class="nav-link" href="/ru/#about">Обо мне</a></li><li><a class="nav-link" href="#contact">Контакты</a></li></ul>
+                <div class="lang-list" role="group" aria-label="Язык"><a class="lang-btn active" href="/ru/projects/" hreflang="ru" lang="ru" data-lang="ru" aria-current="page">RU</a><a class="lang-btn" href="/en/projects/" hreflang="en" lang="en" data-lang="en">EN</a><a class="lang-btn" href="/de/projects/" hreflang="de" lang="de" data-lang="de">DE</a><a class="lang-btn" href="/uk/projects/" hreflang="uk" lang="uk" data-lang="uk">UK</a></div>
+            </nav>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav" aria-label="Меню" data-open="Меню" data-close="Закрыть меню"><span></span><span></span></button>
+        </div>
+    </div>
+    <script>
+        // Шапка: фон при прокрутке, мобильное меню, запоминание языка (адрес страницы /ru/ /en/ /de/ /uk/)
+        (function () {
+            const header = document.querySelector('.site-header');
+            const button = header.querySelector('.menu-btn');
+            const setOpen = (open) => {
+                header.classList.toggle('is-open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+                button.setAttribute('aria-expanded', String(open));
+                button.setAttribute('aria-label', open ? button.dataset.close : button.dataset.open);
+            };
+            button.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+            header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); button.focus(); }
+            });
+            window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
+
+            const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            try { localStorage.setItem('lang', document.documentElement.lang); } catch (e) {}
+            header.querySelectorAll('.lang-btn').forEach((link) => link.addEventListener('click', () => {
+                document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
+            }));
+        })();
+    </script>
 <!-- Фоновые эффекты -->
 <div class="stars" id="stars"></div>
 <div class="glow-orb glow-orb-1"></div>
@@ -1031,207 +557,93 @@
 <path d="M12 19V5M5 12l7-7 7 7"></path>
 </svg>
 </button>
-<!-- Переключатель языков -->
-<div class="lang-switcher"><a aria-current="page" class="lang-btn active" data-lang="ru" href="/ru/projects/" hreflang="ru" lang="ru">RU</a>
-        <a class="lang-btn" data-lang="en" href="/en/projects/" hreflang="en" lang="en">EN</a>
-        <a class="lang-btn" data-lang="de" href="/de/projects/" hreflang="de" lang="de">DE</a>
-        <a class="lang-btn" data-lang="uk" href="/uk/projects/" hreflang="uk" lang="uk">UK</a>
-        </div>
-<!-- Навигация -->
-<nav class="nav">
-<a class="nav-logo" href="/ru/">Lunaris</a>
-<a class="nav-back" href="/ru/">
-<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18">
-<path d="M19 12H5M12 19l-7-7 7-7"></path>
-</svg>
-<span>Назад</span>
-</a>
-</nav>
 <!-- Заголовок -->
 <header class="header">
 <h1>Проекты</h1>
-<p>Избранные работы, которыми я горжусь</p>
+<p>Каждый сайт работает: откройте его, полистайте с телефона, попробуйте формы и фильтры.</p>
 </header>
-<!-- Проекты -->
-<main class="projects">
-<!-- Проект 18 - E-commerce (Fashion House) -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M12 4a2 2 0 0 0-2 2"></path>
-<path d="M12 4a2 2 0 0 1 2 2c0 1.1-.9 1.6-2 2.4V10"></path>
-<path d="M12 10L3 16.5A1.5 1.5 0 0 0 3.9 19h16.2a1.5 1.5 0 0 0 .9-2.5z"></path>
-</svg>
-</div>
-<h3>ATELIER 09</h3>
-<p>Интернет-магазин миланского дома моды: каталог с фильтрами по категориям и сортировкой, выбор цвета, поиск, избранное и корзина, коллекции и редакционные блоки.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">Next.js, React, TypeScript, Tailwind CSS, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">Next.js</span>
-<span class="tag">React</span>
-<span class="tag">Tailwind CSS</span>
-<span class="tag">Vercel</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://atelier-09.vercel.app/" rel="noopener" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn" rel="noopener" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+<!-- Проекты: данные лежат в src/projects.json -->
+<main class="projects" id="main">
+<div class="work-grid">
+            <article class="work-card">
+                <a class="work-shot" href="https://noctis-detailing.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/noctis-1200.webp" srcset="/img/noctis-640.webp 640w, /img/noctis-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" fetchpriority="high" decoding="async">
                 </a>
-</div>
-</div>
-<!-- Проект 17 - Landing (Fitness Club) -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M6.5 6.5v11"></path>
-<path d="M17.5 6.5v11"></path>
-<path d="M3.5 9v6"></path>
-<path d="M20.5 9v6"></path>
-<path d="M6.5 12h11"></path>
-</svg>
-</div>
-<h3>VANTA Fitness Club</h3>
-<p>Сайт бутик-фитнес-клуба в Берлине: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами по дням и направлениям, запись на пробную тренировку.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">Next.js, React, TypeScript, Tailwind CSS, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">Next.js</span>
-<span class="tag">React</span>
-<span class="tag">Tailwind CSS</span>
-<span class="tag">Vercel</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://vanta-fitness-club.vercel.app/" rel="noopener" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn" rel="noopener" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+                <p class="work-type">Автодетейлинг</p>
+                <h3>Noctis Auto Atelier</h3>
+                <p class="work-text">Сайт студии премиального детейлинга: услуги с ценами, слайдер «до/после», галерея с фильтрами и форма записи.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://noctis-detailing.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: Noctis Auto Atelier">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card">
+                <a class="work-shot" href="https://elora-beauty-studio-eta.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/elora-1200.webp" srcset="/img/elora-640.webp 640w, /img/elora-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" fetchpriority="high" decoding="async">
                 </a>
-</div>
-</div>
-<!-- Проект 16 - Landing (Beauty Studio) -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"></path>
-<path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"></path>
-<path d="M5 3.5l.6 1.4 1.4.6-1.4.6L5 7.5l-.6-1.4L3 5.5l1.4-.6z"></path>
-</svg>
-</div>
-<h3>ÉLORA Beauty Studio</h3>
-<p>Сайт салона красоты в Париже: услуги и прайс, мастера, слайдер «до/после» с фильтрами, галерея и запись в 4 шага.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">Next.js, React, TypeScript, Tailwind CSS, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">Next.js</span>
-<span class="tag">React</span>
-<span class="tag">Tailwind CSS</span>
-<span class="tag">Vercel</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://elora-beauty-studio-eta.vercel.app/" rel="noopener" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn" rel="noopener" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+                <p class="work-type">Салон красоты</p>
+                <h3>ÉLORA Beauty Studio</h3>
+                <p class="work-text">Сайт салона красоты: услуги и прайс, мастера, слайдер «до/после» с фильтрами, галерея и запись в 4 шага.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://elora-beauty-studio-eta.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: ÉLORA Beauty Studio">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card">
+                <a class="work-shot" href="https://maison-etoile-nine.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/maison-etoile-1200.webp" srcset="/img/maison-etoile-640.webp 640w, /img/maison-etoile-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
                 </a>
-</div>
-</div>
-<!-- Проект 14 - Landing (Fine Dining) -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2"></path>
-<path d="M6 2v20"></path>
-<path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path>
-</svg>
-</div>
-<h3>MAISON ÉTOILE</h3>
-<p>Премиальный сайт ресторана высокой кухни: меню с фильтрами и карточками блюд, галерея с полноэкранным просмотром, бронирование столика с валидацией.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">Next.js 16, React 19, TypeScript, Tailwind CSS v4, Motion, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">Next.js</span>
-<span class="tag">TypeScript</span>
-<span class="tag">Tailwind CSS</span>
-<span class="tag">Motion</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://maison-etoile-nine.vercel.app/" rel="noopener" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn" rel="noopener" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+                <p class="work-type">Ресторан</p>
+                <h3>MAISON ÉTOILE</h3>
+                <p class="work-text">Сайт ресторана высокой кухни: меню с фильтрами и карточками блюд, полноэкранная галерея и форма бронирования столика.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://maison-etoile-nine.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: MAISON ÉTOILE">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, TypeScript, Motion</span>
+                </div>
+            </article>
+            <article class="work-card">
+                <a class="work-shot" href="https://vanta-fitness-club.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/vanta-1200.webp" srcset="/img/vanta-640.webp 640w, /img/vanta-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
                 </a>
-</div>
-</div>
-<!-- Проект 15 - Landing (Auto Detailing) -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
-<circle cx="7" cy="17" r="2"></circle>
-<path d="M9 17h6"></path>
-<circle cx="17" cy="17" r="2"></circle>
-</svg>
-</div>
-<h3>Noctis Auto Atelier</h3>
-<p>Сайт студии премиального детейлинга: услуги с ценами, слайдер «до/после», галерея с фильтрами и форма записи.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">Next.js, React, TypeScript, Tailwind CSS, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">Next.js</span>
-<span class="tag">React</span>
-<span class="tag">Tailwind CSS</span>
-<span class="tag">Vercel</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://noctis-detailing.vercel.app/" rel="noopener" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn" rel="noopener" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+                <p class="work-type">Фитнес-клуб</p>
+                <h3>VANTA Fitness Club</h3>
+                <p class="work-text">Сайт фитнес-клуба: программы, тренеры, абонементы с переключением месяц/год, расписание с фильтрами и запись на пробную тренировку.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://vanta-fitness-club.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: VANTA Fitness Club">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card">
+                <a class="work-shot" href="https://atelier-09.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/atelier-09-1200.webp" srcset="/img/atelier-09-640.webp 640w, /img/atelier-09-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
                 </a>
-</div>
-</div>
-<!-- Проект 11 - Landing -->
-<div class="project-card" data-category="landing">
-<div class="project-icon">
-<svg fill="none" height="28" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28">
-<path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-<path d="M2 2l7.586 7.586"></path>
-<circle cx="11" cy="11" r="2"></circle>
-</svg>
-</div>
-<h3>NEXUS — AI Analytics</h3>
-<p>AI-аналитическая платформа: Three.js, glass morphism UI, форма Early Access с Supabase.</p>
-<div class="project-section">
-<div class="project-section-title">Tech Stack</div>
-<div class="project-section-text">HTML5, CSS3, JavaScript, Three.js, Supabase, Vercel</div>
-</div>
-<div class="project-tags">
-<span class="tag">HTML/CSS</span>
-<span class="tag">Three.js</span>
-<span class="tag">Supabase</span>
-<span class="tag">Vercel</span>
-</div>
-<div class="project-links">
-<a class="project-link primary" href="https://nexus-landing-mark-182d.vercel.app/" target="_blank">Сайт</a>
-<a class="project-link secondary" href="https://github.com/M5rkn/nexus_landing" target="_blank">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+                <p class="work-type">Интернет-магазин</p>
+                <h3>ATELIER 09</h3>
+                <p class="work-text">Интернет-магазин одежды: каталог с фильтрами и сортировкой, выбор цвета, поиск, избранное и корзина, коллекции.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://atelier-09.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: ATELIER 09">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    
+                    <span class="work-tags">Next.js, React, Tailwind CSS</span>
+                </div>
+            </article>
+            <article class="work-card">
+                <a class="work-shot" href="https://nexus-landing-mark-182d.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="/img/nexus-1200.webp" srcset="/img/nexus-640.webp 640w, /img/nexus-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" loading="lazy" decoding="async">
                 </a>
-</div>
-</div>
+                <p class="work-type">Лендинг стартапа</p>
+                <h3>NEXUS — AI Analytics</h3>
+                <p class="work-text">Лендинг аналитической платформы: анимированная 3D-сеть частиц и форма раннего доступа с сохранением заявок в базе.</p>
+                <div class="work-foot">
+                    <a class="work-link" href="https://nexus-landing-mark-182d.vercel.app/" target="_blank" rel="noopener" aria-label="Открыть сайт: NEXUS — AI Analytics">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    <a class="work-link" href="https://github.com/M5rkn/nexus_landing" target="_blank" rel="noopener">Код</a>
+                    <span class="work-tags">JavaScript, Three.js, Supabase</span>
+                </div>
+            </article>
+        </div>
 </main>
 <!-- Горизонтальная секция с шагами -->
 <section class="steps-section">
@@ -1248,42 +660,42 @@
 <div aria-label="Этапы работы" aria-roledescription="carousel" class="steps-inner" id="stepsInner">
 <div class="step-item">
 <div class="step-item-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
 <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
 </svg>
 </div>
 <div class="step-item-content">
-<h3>Idea</h3>
-<p>Коллективное обсуждение для определения основной концепции и видения проекта</p>
+<h3>Идея</h3>
+<p>Обсуждаем ваш бизнес, клиентов и то, что должен делать сайт</p>
 </div>
 </div>
 <div class="step-item">
 <div class="step-item-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
 <rect height="18" rx="2" width="18" x="3" y="3"></rect>
 <path d="M3 9h18"></path>
 <path d="M9 21V9"></path>
 </svg>
 </div>
 <div class="step-item-content">
-<h3>Plan</h3>
-<p>Детальное планирование архитектуры, технологий и сроков реализации</p>
+<h3>План</h3>
+<p>Согласуем структуру, дизайн, срок и цену до начала разработки</p>
 </div>
 </div>
 <div class="step-item">
 <div class="step-item-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
 </svg>
 </div>
 <div class="step-item-content">
-<h3>Build</h3>
-<p>Профессиональная разработка с использованием современных технологий и лучших практик</p>
+<h3>Разработка</h3>
+<p>Собираю сайт и показываю промежуточный результат, чтобы вы могли внести правки</p>
 </div>
 </div>
 <div class="step-item">
 <div class="step-item-icon">
-<svg stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<svg aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
 <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
 <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
 <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
@@ -1291,8 +703,8 @@
 </svg>
 </div>
 <div class="step-item-content">
-<h3>Launch</h3>
-<p>Развертывание, тестирование и запуск проекта с последующей поддержкой</p>
+<h3>Запуск</h3>
+<p>Проверяю на телефонах и компьютерах, публикую и помогаю после запуска</p>
 </div>
 </div>
 </div>
@@ -1304,30 +716,44 @@
 <button aria-label="Этап 4" class="steps-dot" data-index="3" type="button"></button>
 </div>
 </section>
-<!-- Футер -->
-<footer class="footer-section">
-<div class="footer-big-text">
-<span class="big-text-item" data-text="DEVELOPER">DEVELOPER</span>
-</div>
-<div class="footer-content">
-<div class="footer-social">
-<a class="social-link-footer" href="https://t.me/Marklill" target="_blank" title="Telegram">
-<svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.022c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"></path></svg>
-</a>
-<a class="social-link-footer" href="https://github.com/M5rkn" target="_blank" title="GitHub">
-<svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
-</a>
-<a class="social-link-footer" href="mailto:fun.lunaris@gmail.com" title="Email">
-<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
-</a>
-</div>
-<div class="footer-copyright">
-<p class="footer-email"><a href="mailto:fun.lunaris@gmail.com">fun.lunaris@gmail.com</a></p>
-<p>© 2026 ALL RIGHTS RESERVED</p>
-<p>Industrial Dev Portfolio</p>
-</div>
-</div>
-</footer>
+<section class="contact" id="contact">
+        <div>
+            <h2>Обсудим ваш сайт?</h2>
+            <p class="contact-text">Расскажите, чем занимается ваш бизнес и что должен делать сайт. Отвечу с вопросами, сроком и ценой.</p>
+        </div>
+        <div>
+            <a class="contact-mail" href="mailto:fun.lunaris@gmail.com?subject=%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0">fun.lunaris@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="fun.lunaris@gmail.com" data-done="Скопировано" aria-live="polite">Скопировать адрес</button>
+            <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:fun.lunaris@gmail.com?subject=%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0">Написать на почту</a>
+                <a class="btn btn-secondary" href="https://t.me/Marklill" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+        </div>
+    </section>
+    <script>
+        // Кнопка «скопировать адрес»
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            const label = btn.textContent;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    btn.textContent = btn.dataset.done;
+                    setTimeout(() => { btn.textContent = label; }, 2000);
+                } catch (e) {
+                    window.getSelection().selectAllChildren(document.querySelector('.contact-mail'));
+                }
+            });
+        });
+    </script>
+<footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 Lunaris. Все права защищены</p>
+            <a href="/ru/projects/">Проекты</a>
+            <a href="https://t.me/Marklill" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://github.com/M5rkn" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:fun.lunaris@gmail.com">Email</a>
+        </div>
+    </footer>
 <script>
         // Слайдер этапов: свайп / перетаскивание мышью + автопрокрутка с паузой при взаимодействии
         (function () {
@@ -1610,43 +1036,6 @@
             kick();
         });
 
-        // Язык задаётся адресом страницы (/ru/ /en/ /de/ /uk/).
-        // Запоминаем выбор, чтобы при следующем заходе на корень сайта открылся тот же язык.
-        (function () {
-            const pageLang = document.documentElement.lang;
-            try { localStorage.setItem('lang', pageLang); } catch (e) {}
-            document.querySelectorAll('.lang-btn').forEach((link) => {
-                link.addEventListener('click', () => {
-                    document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
-                });
-            });
-        })();
-
-        // Фильтрация проектов
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Удаляем активный класс у всех кнопок
-                filterBtns.forEach(b => b.classList.remove('active'));
-                // Добавляем активный класс нажатой кнопке
-                btn.classList.add('active');
-
-                const filter = btn.dataset.filter;
-
-                projectCards.forEach(card => {
-                    if (filter === 'all' || card.dataset.category === filter) {
-                        card.classList.remove('hidden');
-                        card.classList.add('fade-in');
-                    } else {
-                        card.classList.add('hidden');
-                        card.classList.remove('fade-in');
-                    }
-                });
-            });
-        });
-
         // Кнопка «наверх» и появление элементов (после DOMContentLoaded)
         document.addEventListener('DOMContentLoaded', () => {
             // Кнопка «наверх»: обычный нативный скролл
@@ -1682,14 +1071,14 @@
             }, observerOptions);
 
             // Наблюдаем за проектами
-            document.querySelectorAll('.project-card').forEach((card, index) => {
+            document.querySelectorAll('.work-card').forEach((card, index) => {
                 card.classList.add('fade-in-section');
-                card.style.transitionDelay = `${index * 0.1}s`;
+                card.style.transitionDelay = `${(index % 2) * 0.08}s`;
                 observer.observe(card);
             });
 
             // Плавное появление заголовков
-            document.querySelectorAll('.header h1, .header p, .filters').forEach(el => {
+            document.querySelectorAll('.header h1, .header p').forEach(el => {
                 el.classList.add('fade-in-section');
                 observer.observe(el);
             });

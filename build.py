@@ -9,13 +9,19 @@
 Что делает для каждого языка:
   * подставляет перевод из data-lang-* прямо в HTML (поисковики видят готовый текст, без подмены скриптом);
   * ставит <html lang>, title, description, canonical, hreflang и Open Graph;
-  * заменяет кнопки RU/EN/DE/UK на обычные ссылки /ru/ /en/ /de/ /uk/;
-  * убирает JS-переключатель языка.
+  * вставляет общие блоки вместо меток <!--@header-->, <!--@featured-->, <!--@cards-->, <!--@contact-->, <!--@footer-->;
+  * подставляет число проектов вместо {{count}}.
+
+Добавить проект: запись в src/projects.json + два превью public/img/<id>-1200.webp и <id>-640.webp (16:10).
+Счётчики и обе страницы обновятся сами. Тексты шапки, контактов и футера — в src/ui.json.
 """
+import html as htmllib
 import json
 import pathlib
 import re
 import sys
+from datetime import date
+from urllib.parse import quote
 
 from bs4 import BeautifulSoup
 from bs4.dammit import EntitySubstitution
@@ -39,7 +45,6 @@ PAGES = {
         "dir": "{lang}",               # папка в dist/
         "attr": "data-lang-{lang}",    # откуда брать перевод
         "html": True,                  # перевод вставляется как HTML
-        "js_end": "        // Активная навигация при скролле",
         "root": "/",                   # адрес, который сам выбирает язык
         "links": {"projects.html": "/{lang}/projects/"},
     },
@@ -49,7 +54,6 @@ PAGES = {
         "dir": "{lang}/projects",
         "attr": "data-{lang}",
         "html": False,
-        "js_end": "        // Фильтрация проектов",
         "root": "/projects.html",
         "links": {"index.html": "/{lang}/"},
     },
@@ -73,36 +77,172 @@ META = {
            "Lunaris — веб-розробник. Створюю сайти для бізнесу: від лендингів до вебзастосунків. Швидко, адаптивно, з увагою до деталей."),
 }
 
-LANG_JS_START = "        // Переключение языков"
+PROJECTS = json.loads((ROOT / "src" / "projects.json").read_text(encoding="utf-8"))
+UI = json.loads((ROOT / "src" / "ui.json").read_text(encoding="utf-8"))
+EMAIL = "fun.lunaris@gmail.com"
+TELEGRAM = "https://t.me/Marklill"
+GITHUB = "https://github.com/M5rkn"
 
-REMEMBER_JS = """        // Язык задаётся адресом страницы (/ru/ /en/ /de/ /uk/).
-        // Запоминаем выбор, чтобы при следующем заходе на корень сайта открылся тот же язык.
+MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 11.2 2.9a7.2 7.2 0 0 0 9.3 11.7z"/></svg>'
+ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+         'stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>')
+
+SHELL_JS = """<script>
+        // Шапка: фон при прокрутке, мобильное меню, запоминание языка (адрес страницы /ru/ /en/ /de/ /uk/)
         (function () {
-            const pageLang = document.documentElement.lang;
-            try { localStorage.setItem('lang', pageLang); } catch (e) {}
-            document.querySelectorAll('.lang-btn').forEach((link) => {
-                link.addEventListener('click', () => {
-                    document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
-                });
+            const header = document.querySelector('.site-header');
+            const button = header.querySelector('.menu-btn');
+            const setOpen = (open) => {
+                header.classList.toggle('is-open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+                button.setAttribute('aria-expanded', String(open));
+                button.setAttribute('aria-label', open ? button.dataset.close : button.dataset.open);
+            };
+            button.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+            header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); button.focus(); }
             });
+            window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
+
+            const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            try { localStorage.setItem('lang', document.documentElement.lang); } catch (e) {}
+            header.querySelectorAll('.lang-btn').forEach((link) => link.addEventListener('click', () => {
+                document.cookie = 'lang=' + link.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax';
+            }));
         })();
+    </script>"""
 
-"""
+COPY_JS = """<script>
+        // Кнопка «скопировать адрес»
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            const label = btn.textContent;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    btn.textContent = btn.dataset.done;
+                    setTimeout(() => { btn.textContent = label; }, 2000);
+                } catch (e) {
+                    window.getSelection().selectAllChildren(document.querySelector('.contact-mail'));
+                }
+            });
+        });
+    </script>"""
 
-LANG_LINK_CSS = """
-        a.lang-btn {
-            display: inline-block;
-            text-decoration: none;
-        }
-"""
+
+def esc(text: str) -> str:
+    return htmllib.escape(text, quote=True)
+
+
+def header_html(lang: str, page: str) -> str:
+    t = UI[lang]
+    items = [("work", f"/{lang}/projects/" if page == "projects" else f"/{lang}/#work"),
+             ("services", f"/{lang}/#services"), ("about", f"/{lang}/#about"),
+             ("contact", "#contact" if page == "projects" else f"/{lang}/#contact")]
+    nav = "".join(
+        f'<li><a class="nav-link{" active" if page == "projects" and key == "work" else ""}" href="{href}">{esc(t[key])}</a></li>'
+        for key, href in items)
+    langs = "".join(
+        f'<a class="lang-btn{" active" if c == lang else ""}" href="{PAGES[page]["path"].format(lang=c)}" hreflang="{c}" lang="{c}" '
+        f'data-lang="{c}"{" aria-current=" + chr(34) + "page" + chr(34) if c == lang else ""}>{LABEL[c]}</a>'
+        for c in LANGS)
+    return f"""<a class="skip-link" href="#main">{esc(t["skip"])}</a>
+    <div class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="/{lang}/">{MOON}Lunaris</a>
+            <nav class="site-nav" id="siteNav" aria-label="{esc(t["menu"])}">
+                <ul>{nav}</ul>
+                <div class="lang-list" role="group" aria-label="{esc(t["lang"])}">{langs}</div>
+            </nav>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav" aria-label="{esc(t["menu"])}" data-open="{esc(t["menu"])}" data-close="{esc(t["close"])}"><span></span><span></span></button>
+        </div>
+    </div>
+    {SHELL_JS}"""
+
+
+def cards_html(lang: str, projects: list, eager: int = 0, fade: bool = False) -> str:
+    t = UI[lang]
+    out = []
+    for i, pr in enumerate(projects):
+        code = (f'<a class="work-link" href="{pr["github"]}" target="_blank" rel="noopener">{esc(t["code"])}</a>'
+                if pr.get("github") else "")
+        img = f'/img/{pr["id"]}'
+        out.append(f"""
+            <article class="work-card{" fade-in-section" if fade else ""}">
+                <a class="work-shot" href="{pr["url"]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img src="{img}-1200.webp" srcset="{img}-640.webp 640w, {img}-1200.webp 1200w" sizes="(max-width: 768px) 92vw, 560px" width="1200" height="750" alt="" {'fetchpriority="high"' if i < eager else 'loading="lazy"'} decoding="async">
+                </a>
+                <p class="work-type">{esc(pr["type"][lang])}</p>
+                <h3>{esc(pr["name"])}</h3>
+                <p class="work-text">{esc(pr["text"][lang])}</p>
+                <div class="work-foot">
+                    <a class="work-link" href="{pr["url"]}" target="_blank" rel="noopener" aria-label="{esc(t["open"])}: {esc(pr["name"])}">{esc(t["open"])}{ARROW}</a>
+                    {code}
+                    <span class="work-tags">{esc(", ".join(pr["tags"]))}</span>
+                </div>
+            </article>""")
+    return f'<div class="work-grid">{"".join(out)}\n        </div>'
+
+
+def contact_html(lang: str) -> str:
+    t = UI[lang]
+    mailto = f"mailto:{EMAIL}?subject={quote(t['subject'])}"
+    return f"""<section class="contact" id="contact">
+        <div>
+            <h2>{esc(t["c_title"])}</h2>
+            <p class="contact-text">{esc(t["c_text"])}</p>
+        </div>
+        <div>
+            <a class="contact-mail" href="{mailto}">{EMAIL}</a>
+            <button type="button" class="copy-btn" data-copy="{EMAIL}" data-done="{esc(t["c_copied"])}" aria-live="polite">{esc(t["c_copy"])}</button>
+            <div class="contact-actions">
+                <a class="btn btn-primary" href="{mailto}">{esc(t["c_mail"])}</a>
+                <a class="btn btn-secondary" href="{TELEGRAM}" target="_blank" rel="noopener">{esc(t["c_tg"])}</a>
+            </div>
+        </div>
+    </section>
+    {COPY_JS}"""
+
+
+def footer_html(lang: str) -> str:
+    t = UI[lang]
+    return f"""<footer class="site-footer">
+        <div class="footer-inner">
+            <p>© {date.today().year} Lunaris. {esc(t["rights"])}</p>
+            <a href="/{lang}/projects/">{esc(t["work"])}</a>
+            <a href="{TELEGRAM}" target="_blank" rel="noopener">Telegram</a>
+            <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:{EMAIL}">Email</a>
+        </div>
+    </footer>"""
+
+
+def json_ld(lang: str, page: str) -> str:
+    """Данные для поисковиков: кто делает сайты и какие работы есть."""
+    if page == "home":
+        data = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Lunaris",
+                "url": f"{BASE}/{lang}/", "description": META[lang][1], "image": f"{BASE}/og-image.jpg",
+                "email": EMAIL, "sameAs": [GITHUB, TELEGRAM], "knowsLanguage": LANGS}
+    else:
+        data = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": {"@type": "WebSite", "name": pr["name"], "url": pr["url"],
+                                                          "description": pr["text"][lang]}}
+            for i, pr in enumerate(PROJECTS, 1)]}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
 
 
 def build_page(src_html: str, lang: str, page: str) -> str:
     cfg = PAGES[page]
-    # 1) вырезаем JS-переключатель до разбора (чтобы bs4 не трогал скрипты)
-    a = src_html.index(LANG_JS_START)
-    b = src_html.index(cfg["js_end"])
-    html = src_html[:a] + REMEMBER_JS + src_html[b:]
+    # 1) число проектов
+    html = src_html.replace("{{count}}", str(len(PROJECTS)))
+    # подписи для программ чтения с экрана
+    html = (html.replace('aria-label="Наверх"', f'aria-label="{UI[lang]["top"]}"')
+                .replace('aria-label="Этапы работы"', f'aria-label="{UI[lang]["steps"]}"')
+                .replace('aria-label="Этап ', f'aria-label="{UI[lang]["step"]} '))
 
     soup = BeautifulSoup(html, "html.parser")
     soup.html["lang"] = lang
@@ -122,22 +262,7 @@ def build_page(src_html: str, lang: str, page: str) -> str:
         for a_tag in soup.find_all("a", href=old_href):
             a_tag["href"] = new_href.format(lang=lang)
 
-    # 4) переключатель языков -> ссылки
-    switcher = soup.select_one(".lang-switcher")
-    switcher.clear()
-    for code in LANGS:
-        link = soup.new_tag("a", href=PAGES[page]["path"].format(lang=code))
-        link["class"] = ["lang-btn"] + (["active"] if code == lang else [])
-        link["hreflang"] = code
-        link["lang"] = code
-        link["data-lang"] = code
-        if code == lang:
-            link["aria-current"] = "page"
-        link.string = LABEL[code]
-        switcher.append(link)
-        switcher.append("\n        ")
-
-    # 5) head
+    # 4) head
     head = soup.head
     title, description = (META if page == "home" else META_PROJECTS)[lang]
     head.title.string = title
@@ -183,11 +308,58 @@ def build_page(src_html: str, lang: str, page: str) -> str:
         head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=BASE + cfg["path"].format(lang=code)))
     head.append(soup.new_tag("link", rel="alternate", hreflang="x-default", href=BASE + cfg["root"]))
 
-    # стили для кнопок-ссылок
-    style = head.find("style")
-    style.append(LANG_LINK_CSS)
+    # 5) общие блоки
+    page_html = soup.decode(formatter=FORMATTER)
+    blocks = {
+        "<!--@header-->": header_html(lang, page),
+        "<!--@featured-->": cards_html(lang, [pr for pr in PROJECTS if pr["featured"]], fade=True),
+        "<!--@cards-->": cards_html(lang, PROJECTS, eager=2),
+        "<!--@contact-->": contact_html(lang),
+        "<!--@footer-->": footer_html(lang),
+        "</head>": json_ld(lang, page) + "\n</head>",
+    }
+    for marker, block in blocks.items():
+        page_html = page_html.replace(marker, block, 1)
+    return page_html
 
-    return soup.decode(formatter=FORMATTER)
+
+def not_found_html() -> str:
+    """404: язык берём из адреса или из прошлого выбора, без скриптов видны все четыре варианта."""
+    parts = "".join(
+        f'<section lang="{c}" data-l="{c}"><h1>{esc(UI[c]["nf"])}</h1><p>{esc(UI[c]["nf_t"])}</p>'
+        f'<a href="/{c}/">{esc(UI[c]["home"])}</a></section>' for c in ("en", "ru", "de", "uk"))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Lunaris</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0c0b0a">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <style>
+        body {{ margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 48px; padding: 40px 24px; box-sizing: border-box; background: #0c0b0a; color: #f1ebe0; font: 1.1rem/1.6 Inter, sans-serif; }}
+        svg {{ width: 72px; fill: #e2c48a; }}
+        h1 {{ margin: 0 0 8px; font: 700 clamp(2rem, 6vw, 3.4rem)/1.1 Outfit, sans-serif; }}
+        p {{ margin: 0 0 24px; color: rgba(241, 235, 224, .7); }}
+        a {{ display: inline-block; padding: 14px 26px; border-radius: 12px; background: #e2c48a; color: #1a140a; font-weight: 600; text-decoration: none; }}
+    </style>
+</head>
+<body>
+    {MOON}
+    {parts}
+    <script>
+        (function () {{
+            var m = location.pathname.match(/^\\/(ru|en|de|uk)(\\/|$)/), lang = m && m[1];
+            try {{ lang = lang || localStorage.getItem('lang'); }} catch (e) {{}}
+            if (!/^(ru|en|de|uk)$/.test(lang || '')) lang = 'en';
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-l]').forEach(function (s) {{ s.hidden = s.dataset.l !== lang; }});
+        }})();
+    </script>
+</body>
+</html>
+"""
 
 
 ROOT_FALLBACK = """<!DOCTYPE html>
@@ -309,6 +481,7 @@ def main() -> int:
         (out_root / name).write_text(
             ROOT_FALLBACK.format(base=BASE, alternates=alternates, suffix=suffix, title=title, root=root),
             encoding="utf-8")
+    (out_root / "404.html").write_text(not_found_html(), encoding="utf-8")
     (out_root / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
     (out_root / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     write_redirects()
